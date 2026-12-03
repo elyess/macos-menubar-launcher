@@ -3,33 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>macOS Menu Bar Link Launcher | Custom AppleScript Tray App</title>
-  <meta name="description" content="Build a custom macOS menu bar app that opens your bookmarks and localhost URLs in your default browser. Pick SF Symbols, fetch favicons, or upload PNG icons." />
-  <meta name="keywords" content="macos menu bar app, applescript launcher, macos status bar menu, sf symbols, custom tray icon, macos bookmarks menu, nsstatusbar" />
-  <meta name="robots" content="index, follow" />
+  <title>macOS Menu Bar Link Launcher - Custom AppleScript Tray App</title>
+  <meta name="description" content="Build a custom macOS menu bar link launcher in AppleScript. Pick SF Symbols, auto-fetch website favicons, or upload PNG icons, then export a standalone script." />
+  <meta name="keywords" content="macOS menu bar app, AppleScript launcher, NSStatusBar, SF Symbols, macOS tray icon, menu bar links, AppleScript generator" />
   <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="https://elyess.github.io/macos-menubar-launcher/" />
 
-  <!-- Open Graph Meta Tags -->
+  <!-- Open Graph & Twitter Metadata -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="macos-menubar-launcher" />
-  <meta property="og:title" content="macOS Menu Bar Link Launcher" />
-  <meta property="og:description" content="Build a custom macOS menu bar app that opens your bookmarks and localhost URLs in your default browser. Pick SF Symbols, fetch favicons, or upload PNG icons." />
-
-  <!-- Twitter Card Meta Tags -->
+  <meta property="og:title" content="macOS Menu Bar Link Launcher - Custom AppleScript Tray App" />
+  <meta property="og:description" content="Build a custom macOS menu bar link launcher in AppleScript. Pick SF Symbols, auto-fetch website favicons, or upload PNG icons, then export a standalone script." />
+  <meta property="og:url" content="https://elyess.github.io/macos-menubar-launcher/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="macOS Menu Bar Link Launcher" />
-  <meta name="twitter:description" content="Build a custom macOS menu bar app that opens your bookmarks and localhost URLs in your default browser. Pick SF Symbols, fetch favicons, or upload PNG icons." />
+  <meta name="twitter:title" content="macOS Menu Bar Link Launcher - Custom AppleScript Tray App" />
+  <meta name="twitter:description" content="Build a custom macOS menu bar link launcher in AppleScript. Pick SF Symbols, auto-fetch website favicons, or upload PNG icons, then export a standalone script." />
 
-  <!-- Schema.org JSON-LD Structured Data -->
+  <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "macOS Menu Bar Link Launcher",
-    "description": "Build a custom macOS menu bar app that opens your bookmarks and localhost URLs in your default browser. Pick SF Symbols, fetch favicons, or upload PNG icons.",
-    "applicationCategory": "UtilitiesApplication",
+    "url": "https://elyess.github.io/macos-menubar-launcher/",
+    "description": "Build a custom macOS menu bar link launcher in AppleScript. Pick SF Symbols, auto-fetch website favicons, or upload PNG icons, then export a standalone script.",
+    "applicationCategory": "DeveloperApplication",
     "operatingSystem": "macOS",
-    "softwareRequirements": "macOS with Script Editor",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -38,10 +37,7 @@
   }
   </script>
 
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -52,97 +48,74 @@
         extend: {
           fontFamily: {
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['JetBrains Mono', 'Menlo', 'Monaco', 'monospace']
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
           }
         }
       }
     };
   </script>
-
-  <style>
-    /* Custom scrollbars for AppleScript viewer and dropdowns */
-    pre::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    pre::-webkit-scrollbar-track {
-      background: #020617;
-      border-radius: 0.5rem;
-    }
-    pre::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 0.5rem;
-    }
-    pre::-webkit-scrollbar-thumb:hover {
-      background: #334155;
-    }
-  </style>
 </head>
-<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen selection:bg-sky-500/30 selection:text-sky-100">
-
-  <!-- Top Navigation Header -->
-  <header class="bg-slate-900/85 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="flex items-start sm:items-center gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"></path>
-          </svg>
-        </div>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <!-- Header -->
+    <header class="mb-8 pb-6 border-b border-slate-800/80">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div>
-          <h1 class="text-lg sm:text-xl font-bold text-white tracking-tight">
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
             macOS Menu Bar Link Launcher
           </h1>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5 leading-relaxed">
-            Create a lightweight macOS menu bar dropdown that opens your favorite websites and localhost URLs in your default browser. Choose built-in SF Symbols, auto-fetch site favicons, or upload PNG icons encoded directly inside a single AppleScript file.
+          <p class="mt-2 text-sm sm:text-base text-slate-400 max-w-3xl leading-relaxed">
+            Create a lightweight macOS menu bar dropdown that opens your favorite sites and local dev URLs in your default browser. Pick SF Symbols, auto-fetch website favicons, or upload PNG icons to generate a standalone AppleScript.
           </p>
         </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <input type="file" id="importScriptInput" accept=".applescript,.scpt,.txt" class="hidden" />
+          <button
+            type="button"
+            id="importScriptBtn"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2.5 text-xs font-medium text-slate-200 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            Import .applescript
+          </button>
+          <button
+            type="button"
+            id="resetDefaultsBtn"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-800 px-3.5 py-2.5 text-xs font-medium text-slate-400 hover:text-slate-200 transition cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
       </div>
+    </header>
 
-      <!-- Top Header Upload Button for Round-Trip Script Editing -->
-      <div class="flex items-center gap-2 shrink-0">
-        <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-sky-500/50 text-xs font-semibold text-slate-200 transition">
-          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-          </svg>
-          <span>Import .applescript</span>
-          <input type="file" id="headerImportInput" accept=".applescript,.scpt,.txt,text/plain" class="hidden" />
-        </label>
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-slate-700 bg-slate-900/95 backdrop-blur px-4 py-3 text-xs font-medium text-slate-100 shadow-2xl">
+      <div class="flex items-center gap-2.5">
+        <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+        <span id="toastMessage"></span>
       </div>
     </div>
-  </header>
 
-  <!-- Non-blocking Toast Banner -->
-  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-200 pointer-events-none" role="status" aria-live="polite">
-    <div id="toastBox" class="bg-slate-900 text-slate-100 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5 border border-slate-700">
-      <span id="toastIcon" class="text-sky-400 shrink-0">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
-      </span>
-      <span id="toastMessage">Updated</span>
-    </div>
-  </div>
-
-  <!-- Main Responsive Two-Column Workspace -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Two-Column Builder & Output Layout -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-
-      <!-- LEFT COLUMN: App Settings & Link Items (5 columns on lg) -->
-      <div class="lg:col-span-5 space-y-6">
-
-        <!-- Card 1: Application & Main Menu Bar Tray Icon -->
-        <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 sm:p-6 shadow-sm">
-          <h2 class="text-base font-semibold text-white flex items-center gap-2.5 mb-4">
-            <span class="w-6 h-6 rounded-lg bg-slate-800 border border-slate-700 text-sky-400 flex items-center justify-center text-xs font-bold">1</span>
-            App &amp; Main Menu Bar Tray Icon
+      <!-- LEFT COLUMN: App Config, Tray Icon, Menu Items -->
+      <div class="lg:col-span-6 space-y-6">
+        <!-- App Identity & Main Tray Icon Card -->
+        <section class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6 shadow-xl">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300 mb-4">
+            1. Application &amp; Tray Icon
           </h2>
 
-          <div class="space-y-4">
-            <!-- Application Name Input -->
+          <div class="space-y-5">
+            <!-- App Name Input -->
             <div>
-              <label for="appNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              <label for="appNameInput" class="block text-xs font-medium text-slate-300 mb-1.5">
                 Application Name
               </label>
               <input
@@ -150,377 +123,317 @@
                 id="appNameInput"
                 value="QuickLinks"
                 placeholder="QuickLinks"
-                class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none transition"
+                class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"
               />
-              <p class="mt-1 text-xs text-slate-400">
-                Used for the exported <code class="text-slate-300 font-mono">.applescript</code> filename and Terminal commands.
+              <p class="mt-1.5 text-xs text-slate-500">
+                Used for the exported filename (<span id="appFileHint" class="font-mono text-slate-400">QuickLinks.applescript</span>) and Terminal commands.
               </p>
             </div>
 
-            <!-- Unified Tray Icon Selector Mount Point -->
-            <div class="pt-3.5 border-t border-slate-800">
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                Main Menu Bar Tray Icon (18x18 pt)
-              </label>
-              <div id="trayIconSelectorContainer"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Card 2: Dropdown Menu Items -->
-        <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 sm:p-6 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-base font-semibold text-white flex items-center gap-2.5">
-              <span class="w-6 h-6 rounded-lg bg-slate-800 border border-slate-700 text-sky-400 flex items-center justify-center text-xs font-bold">2</span>
-              Menu Items
-            </h2>
-            <span id="itemCountBadge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
-              4 links
-            </span>
-          </div>
-
-          <div id="itemsListContainer" class="space-y-3.5">
-            <!-- Dynamically populated by UIController -->
-          </div>
-
-          <button
-            type="button"
-            id="addItemBtn"
-            class="mt-4 w-full py-2.5 px-4 rounded-xl border border-dashed border-slate-700 hover:border-sky-500 hover:bg-sky-500/10 text-sm font-semibold text-slate-300 hover:text-sky-300 flex items-center justify-center gap-2 transition"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            <span>Add Link</span>
-          </button>
-        </section>
-
-      </div>
-
-      <!-- RIGHT COLUMN: Live Preview, Script Editor/Import & Setup Guide (7 columns on lg) -->
-      <div class="lg:col-span-7 space-y-6">
-
-        <!-- Card 3: Interactive macOS Menu Bar Preview -->
-        <section class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-sm">
-          <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
-            <h2 class="text-sm font-semibold text-white">Live macOS Menu Bar Preview</h2>
-            <span class="text-xs text-slate-400">Click the tray icon or any row to test</span>
-          </div>
-
-          <!-- Simulated macOS Wallpaper + Top Menu Bar Strip -->
-          <div class="relative bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 p-4 sm:p-6 min-h-[300px] flex flex-col items-end">
-            <!-- Simulated macOS Top Menu Bar -->
-            <div class="w-full h-7 bg-slate-200/90 backdrop-blur-md rounded-lg shadow px-3 flex items-center justify-between text-xs font-medium text-slate-900 select-none">
-              <div class="flex items-center gap-3">
-                <span class="font-bold">&#63743;</span>
-                <span id="previewMenuBarAppName" class="font-semibold">QuickLinks</span>
-                <span class="hidden sm:inline text-slate-600">File</span>
-                <span class="hidden sm:inline text-slate-600">Edit</span>
+            <!-- Main Menu Bar Tray Icon Picker -->
+            <div class="pt-4 border-t border-slate-800/80">
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-xs font-medium text-slate-300">
+                  Main Menu Bar Tray Icon
+                </label>
+                <span class="text-[11px] font-mono text-slate-500">18x18 pt (32x32 PNG)</span>
               </div>
-              <div class="flex items-center gap-3">
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                <!-- Live Tray Icon Badge -->
+                <div
+                  id="trayIconBadge"
+                  class="w-10 h-10 rounded-xl border border-slate-700 bg-slate-950 flex items-center justify-center text-sky-400 shrink-0"
+                  title="Active menu bar icon preview"
+                ></div>
+
+                <!-- SF Symbol Dropdown -->
+                <select
+                  id="traySfSelect"
+                  class="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-xs text-slate-100 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"
+                ></select>
+
+                <!-- Upload PNG Button -->
+                <input type="file" id="trayPngInput" accept="image/*" class="hidden" />
                 <button
                   type="button"
-                  id="previewTrayButton"
-                  class="px-2 py-0.5 rounded bg-sky-500/20 hover:bg-sky-500/30 text-slate-900 flex items-center justify-center transition focus:outline-none focus:ring-2 focus:ring-sky-500"
-                  title="Toggle menu bar dropdown"
-                  aria-expanded="true"
+                  id="trayUploadBtn"
+                  class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-800 px-3 py-2.5 text-xs font-medium text-slate-200 transition shrink-0 cursor-pointer"
                 >
-                  <!-- Populated by UIController -->
+                  <svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <path d="M21 15l-5-5L5 21" />
+                  </svg>
+                  Upload PNG
                 </button>
-                <span class="text-slate-700 hidden sm:inline">Thu 3:03 PM</span>
               </div>
-            </div>
 
-            <!-- Simulated macOS NSMenu Dropdown -->
-            <div id="previewDropdownPanel" class="mt-1.5 mr-1 sm:mr-14 w-64 bg-white/95 backdrop-blur-xl rounded-xl shadow-2xl border border-white/60 p-1.5 text-sm text-slate-900 transition-all duration-150">
-              <div id="previewDropdownItems" class="space-y-0.5">
-                <!-- Populated by UIController -->
+              <!-- Custom SF Symbol Input (Shown when Custom SF Symbol... selected) -->
+              <div id="trayCustomSfWrap" class="hidden mt-2.5">
+                <input
+                  type="text"
+                  id="trayCustomSfInput"
+                  placeholder="Enter exact SF Symbol name (e.g. network, bolt.horizontal.fill)"
+                  class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-mono text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"
+                />
               </div>
-              <div class="my-1.5 border-t border-slate-200/90"></div>
-              <div class="px-2.5 py-1.5 rounded-lg text-xs text-slate-500 flex items-center justify-between">
-                <span>Quit</span>
-                <span class="font-mono text-[11px] text-slate-400">Cmd+Q</span>
+
+              <!-- Uploaded PNG Indicator -->
+              <div id="trayPngStatus" class="hidden mt-2.5 flex items-center justify-between rounded-xl border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-xs text-sky-200">
+                <span class="flex items-center gap-2">
+                  <img id="trayPngThumb" alt="Tray PNG" class="w-4 h-4 rounded object-contain bg-slate-950" />
+                  <span>Custom 32x32 Base64 PNG active</span>
+                </span>
+                <button type="button" id="trayClearPngBtn" class="text-sky-300 hover:text-white underline text-[11px] cursor-pointer">
+                  Use SF Symbol
+                </button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Card 4: Generated AppleScript (with Upload/Drop Zone, Copy & Download) -->
-        <section id="scriptDropZone" class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-sm transition-colors">
-          <div class="px-5 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-900/60">
+        <!-- Menu Items Builder Card -->
+        <section class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6 shadow-xl">
+          <div class="flex items-center justify-between mb-4">
             <div>
-              <h2 class="text-base font-semibold text-white">Generated AppleScript</h2>
-              <p class="text-xs text-slate-400 mt-0.5">
-                Download for Script Editor, or upload/drop an existing <code class="font-mono text-slate-300">.applescript</code> file to edit it.
+              <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300">
+                2. Dropdown Menu Links
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Each row opens in your default macOS browser. Domains without https:// are normalized automatically.
               </p>
             </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <label class="cursor-pointer px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 hover:border-sky-500/50 flex items-center gap-1.5 transition">
-                <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                </svg>
-                <span>Upload Script</span>
-                <input type="file" id="cardImportInput" accept=".applescript,.scpt,.txt,text/plain" class="hidden" />
-              </label>
+            <button
+              type="button"
+              id="addItemBtn"
+              class="inline-flex items-center gap-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 px-3.5 py-2 text-xs font-semibold text-slate-950 transition shadow-lg shadow-sky-500/20 shrink-0 cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Add Link
+            </button>
+          </div>
 
+          <!-- Dynamic List of Link Cards -->
+          <div id="itemsContainer" class="space-y-3.5"></div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Live macOS Preview, AppleScript Output, Setup Guide -->
+      <div class="lg:col-span-6 space-y-6">
+        <!-- Interactive macOS Menu Bar Preview -->
+        <section class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6 shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300">
+              3. Interactive Menu Bar Preview
+            </h2>
+            <span class="text-xs text-slate-500">Click the tray icon or any row</span>
+          </div>
+
+          <!-- Simulated macOS Wallpaper & Top Bar -->
+          <div class="relative rounded-xl overflow-visible border border-slate-700/80 bg-gradient-to-br from-indigo-950 via-slate-900 to-sky-950 min-h-[290px] p-4 flex flex-col justify-between">
+            <!-- macOS Top Menu Bar Strip -->
+            <div class="relative z-20 flex items-center justify-between rounded-lg bg-slate-950/75 backdrop-blur-md border border-white/10 px-3 py-1.5 text-xs text-slate-200 select-none">
+              <div class="flex items-center gap-3.5">
+                <span class="font-bold text-white">&#63743;</span>
+                <span class="font-semibold text-white">Finder</span>
+                <span class="hidden sm:inline text-slate-400">File</span>
+                <span class="hidden sm:inline text-slate-400">Edit</span>
+                <span class="hidden sm:inline text-slate-400">View</span>
+              </div>
+
+              <!-- Right Status Icons -->
+              <div class="flex items-center gap-2.5">
+                <!-- Interactive Custom Tray Button -->
+                <button
+                  type="button"
+                  id="previewTrayBtn"
+                  class="inline-flex items-center justify-center px-2 py-1 rounded bg-white/15 hover:bg-white/25 text-white transition cursor-pointer"
+                  title="Toggle menu bar dropdown"
+                ></button>
+                <span class="text-slate-400 hidden sm:inline">Wi-Fi</span>
+                <span id="previewClock" class="text-slate-200 font-medium">Thu 3:38 PM</span>
+              </div>
+
+              <!-- Dropdown Menu Popover -->
+              <div
+                id="previewDropdown"
+                class="absolute right-2 top-9 w-64 rounded-xl border border-slate-300/80 bg-white/95 backdrop-blur-xl text-slate-900 shadow-2xl p-1.5 z-30"
+              >
+                <div id="previewMenuList" class="space-y-0.5 max-h-60 overflow-y-auto"></div>
+                <div class="my-1 border-t border-slate-200"></div>
+                <button
+                  type="button"
+                  id="previewQuitBtn"
+                  class="w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-blue-600 hover:text-white transition text-xs font-medium text-slate-700 cursor-pointer"
+                >
+                  <span>Quit <span id="previewQuitName">QuickLinks</span></span>
+                  <span class="text-[11px] opacity-60">&#8984;Q</span>
+                </button>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-slate-400/90 mt-auto pt-4">
+              Clicking a row in this preview opens the normalized URL in a new browser tab.
+            </p>
+          </div>
+        </section>
+
+        <!-- Generated AppleScript Output Card -->
+        <section
+          id="scriptDropZone"
+          class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6 shadow-xl transition"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
+            <div>
+              <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300">
+                4. Generated AppleScript
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Drop an exported <span class="font-mono text-slate-400">.applescript</span> file here to reload and edit it.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
               <button
                 type="button"
                 id="copyScriptBtn"
-                class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-medium text-slate-100 transition cursor-pointer"
               >
-                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <span id="copyScriptBtnLabel">Copy Script</span>
+                Copy Script
               </button>
-
               <button
                 type="button"
                 id="downloadScriptBtn"
-                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-sm flex items-center gap-1.5 transition"
+                class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-3.5 py-2 text-xs font-semibold text-slate-950 transition shadow-lg shadow-emerald-500/20 cursor-pointer"
               >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                <span id="downloadScriptBtnLabel">Download QuickLinks.applescript</span>
+                Download <span id="downloadBtnName">QuickLinks.applescript</span>
               </button>
             </div>
           </div>
 
-          <div class="p-4 bg-slate-950 relative">
-            <pre class="text-xs font-mono leading-relaxed text-slate-200 overflow-x-auto max-h-[400px] p-2"><code id="generatedCodeOutput"></code></pre>
-          </div>
+          <pre class="rounded-xl border border-slate-800 bg-slate-950 p-3.5 text-[11px] leading-relaxed font-mono text-slate-300 overflow-x-auto max-h-80"><code id="scriptOutputCode"></code></pre>
         </section>
 
-        <!-- Card 5: Setup, Signing & Auto-Start Guide -->
-        <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 sm:p-6 space-y-5 shadow-sm">
-          <div>
-            <h2 class="text-base font-semibold text-white">Setup, Signing &amp; Auto-Start Guide</h2>
-            <p class="text-xs text-slate-400 mt-0.5">
-              Follow these three steps after downloading <code id="guideFileName1" class="font-mono text-slate-200 bg-slate-800 px-1.5 py-0.5 rounded">QuickLinks.applescript</code>.
-            </p>
-          </div>
+        <!-- Setup, Signing & Auto-Start Instructions -->
+        <section class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6 shadow-xl space-y-4">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300">
+            5. Export, Sign &amp; Launch at Login
+          </h2>
 
-          <!-- Step 1 -->
-          <div class="flex gap-3.5">
-            <div class="w-6 h-6 rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</div>
-            <div class="space-y-1 text-sm">
-              <h3 class="font-semibold text-white">Export as a Stay-Open Application in Script Editor</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Open <code id="guideFileName2" class="font-mono text-xs text-slate-200 bg-slate-800 px-1.5 py-0.5 rounded">QuickLinks.applescript</code> in <strong class="text-slate-200">Script Editor</strong>. Choose <strong class="text-slate-200">File -&gt; Export...</strong>, select <strong class="text-slate-200">File Format: Application</strong>, check <strong class="text-slate-200">Stay open after run handler</strong>, and save to <code id="guideAppPath1" class="font-mono text-xs text-slate-200 bg-slate-800 px-1.5 py-0.5 rounded">/Applications/QuickLinks.app</code>.
-              </p>
-            </div>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="flex gap-3.5">
-            <div class="w-6 h-6 rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</div>
-            <div class="space-y-2 text-sm flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-semibold text-white">Hide Dock Icon &amp; Sign in Terminal</h3>
+          <ol class="space-y-3 text-xs text-slate-300 list-decimal list-inside leading-relaxed">
+            <li>
+              Open <strong class="text-white" id="guideScriptName">QuickLinks.applescript</strong> in macOS <strong class="text-white">Script Editor</strong>.
+            </li>
+            <li>
+              Select <strong class="text-white">File &gt; Export...</strong>, set <strong class="text-white">File Format</strong> to <strong class="text-white">Application</strong>, check <strong class="text-white">Stay open after run handler</strong>, and save to <span class="font-mono text-sky-300">/Applications</span>.
+            </li>
+            <li>
+              Run these commands in <strong class="text-white">Terminal</strong> to hide the Dock icon and sign the bundle:
+              <div class="mt-2 relative">
+                <pre class="rounded-xl border border-slate-800 bg-slate-950 p-3 pr-16 text-[11px] font-mono text-sky-300 overflow-x-auto"><code id="terminalCommandsCode"></code></pre>
                 <button
                   type="button"
                   id="copyTerminalBtn"
-                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 transition shrink-0"
+                  class="absolute top-2 right-2 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition cursor-pointer"
                 >
-                  Copy Commands
+                  Copy
                 </button>
               </div>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                Run these commands in <strong class="text-slate-200">Terminal</strong> to hide the Dock icon and sign the application bundle:
-              </p>
-              <pre class="bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-xs p-3.5 rounded-xl overflow-x-auto leading-relaxed"><code id="terminalCommandsOutput"></code></pre>
-            </div>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="flex gap-3.5">
-            <div class="w-6 h-6 rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</div>
-            <div class="space-y-1 text-sm">
-              <h3 class="font-semibold text-white">Launch Automatically at Login</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Open <strong class="text-slate-200">System Settings -&gt; General -&gt; Login Items &amp; Extensions</strong>, click <strong class="text-slate-200">+</strong> under <strong class="text-slate-200">Open at Login</strong>, and select <code id="guideAppPath2" class="font-mono text-xs text-slate-200 bg-slate-800 px-1.5 py-0.5 rounded">/Applications/QuickLinks.app</code>.
-              </p>
-            </div>
-          </div>
+            </li>
+            <li>
+              To start automatically when you log in, open <strong class="text-white">System Settings &gt; General &gt; Login Items &amp; Extensions</strong> and add <strong class="text-white" id="guideAppBundleName">QuickLinks.app</strong> under <strong class="text-white">Open at Login</strong>.
+            </li>
+          </ol>
         </section>
-
       </div>
     </div>
-  </main>
+  </div>
 
   <script>
     (() => {
       'use strict';
 
       /* ==========================================================================
-         1. CONFIG: Immutable Constants, SF Symbols Catalog, and Starter State
+         1. CONFIG: Constants, SF Symbol Catalog & Starter Data
          ========================================================================== */
       const CONFIG = Object.freeze({
         DEFAULT_APP_NAME: 'QuickLinks',
         ICON_RESIZE_PX: 32,
-        TRAY_PT_SIZE: 18,
-        ROW_PT_SIZE: 16,
-        FAVICON_DEBOUNCE_MS: 500,
-        ANCHORS: Object.freeze({
-          CONFIG_START: '-- [MENUBAR_LAUNCHER_CONFIG_START]',
-          CONFIG_END: '-- [MENUBAR_LAUNCHER_CONFIG_END]',
-          ITEMS_START: '-- [ITEMS_START]',
-          ITEMS_END: '-- [ITEMS_END]'
-        }),
-        SF_SYMBOLS: Object.freeze([
-          {
-            name: 'globe',
-            label: 'Globe (globe)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>'
-          },
-          {
-            name: 'link.circle.fill',
-            label: 'Link Circle (link.circle.fill)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5l3-3m-4.2 1.2a2.5 2.5 0 010-3.5l1.4-1.4a2.5 2.5 0 013.5 3.5l-.7.7m-1.4 1.4l-.7.7a2.5 2.5 0 01-3.5-3.5l1.4-1.4"/></svg>'
-          },
-          {
-            name: 'star.fill',
-            label: 'Star (star.fill)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>'
-          },
-          {
-            name: 'bookmark.fill',
-            label: 'Bookmark (bookmark.fill)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>'
-          },
-          {
-            name: 'bolt.fill',
-            label: 'Bolt (bolt.fill)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>'
-          },
-          {
-            name: 'terminal.fill',
-            label: 'Terminal (terminal.fill)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>'
-          },
-          {
-            name: 'folder.fill',
-            label: 'Folder (folder.fill)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>'
-          },
-          {
-            name: 'envelope.fill',
-            label: 'Envelope (envelope.fill)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>'
-          },
-          {
-            name: 'calendar',
-            label: 'Calendar (calendar)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
-          },
-          {
-            name: 'cloud.fill',
-            label: 'Cloud (cloud.fill)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>'
-          },
-          {
-            name: 'desktopcomputer',
-            label: 'Desktop Mac (desktopcomputer)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'
-          },
-          {
-            name: 'chevron.left.forwardslash.chevron.right',
-            label: 'Code Brackets (chevron.left.forwardslash.chevron.right)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>'
-          },
-          {
-            name: 'gearshape.fill',
-            label: 'Settings Gear (gearshape.fill)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>'
-          },
-          {
-            name: 'doc.text.fill',
-            label: 'Document (doc.text.fill)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>'
-          },
-          {
-            name: 'chart.bar.fill',
-            label: 'Bar Chart (chart.bar.fill)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>'
-          },
-          {
-            name: 'wrench.and.screwdriver.fill',
-            label: 'Tools (wrench.and.screwdriver.fill)',
-            glyph: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>'
-          }
-        ]),
-        STARTER_ITEMS: Object.freeze([
+        MIN_FAVICON_PX: 12,
+        FAVICON_TIMEOUT_MS: 5000,
+        DEBOUNCE_MS: 450,
+        ANCHOR_CONFIG_START: '-- [MENUBAR_LAUNCHER_CONFIG_START]',
+        ANCHOR_CONFIG_END: '-- [MENUBAR_LAUNCHER_CONFIG_END]',
+        ANCHOR_ITEMS_START: '-- [ITEMS_START]',
+        ANCHOR_ITEMS_END: '-- [ITEMS_END]',
+        SF_SYMBOLS: [
+          { value: 'globe', label: 'globe (Globe)' },
+          { value: 'link.circle.fill', label: 'link.circle.fill (Link Circle)' },
+          { value: 'star.fill', label: 'star.fill (Star)' },
+          { value: 'bookmark.fill', label: 'bookmark.fill (Bookmark)' },
+          { value: 'bolt.fill', label: 'bolt.fill (Bolt)' },
+          { value: 'folder.fill', label: 'folder.fill (Folder)' },
+          { value: 'terminal.fill', label: 'terminal.fill (Terminal)' },
+          { value: 'chevron.left.forwardslash.chevron.right', label: 'chevron.left.forwardslash.chevron.right (Code)' },
+          { value: 'envelope.fill', label: 'envelope.fill (Mail)' },
+          { value: 'calendar', label: 'calendar (Calendar)' },
+          { value: 'desktopcomputer', label: 'desktopcomputer (Mac / Localhost)' },
+          { value: 'cloud.fill', label: 'cloud.fill (Cloud)' },
+          { value: 'paperplane.fill', label: 'paperplane.fill (Paperplane)' },
+          { value: 'hammer.fill', label: 'hammer.fill (Hammer / Build)' },
+          { value: 'sparkles', label: 'sparkles (Sparkles)' },
+          { value: 'gearshape.fill', label: 'gearshape.fill (Settings)' },
+          { value: 'house.fill', label: 'house.fill (Home)' }
+        ],
+        STARTER_ITEMS: [
           {
             title: 'GitHub',
             url: 'https://github.com',
-            mode: 'sf',
-            sf: 'chevron.left.forwardslash.chevron.right',
-            customSf: ''
+            sf: 'chevron.left.forwardslash.chevron.right'
           },
           {
             title: 'Gmail',
             url: 'https://mail.google.com',
-            mode: 'sf',
-            sf: 'envelope.fill',
-            customSf: ''
+            sf: 'envelope.fill'
           },
           {
             title: 'Calendar',
             url: 'https://calendar.google.com',
-            mode: 'sf',
-            sf: 'calendar',
-            customSf: ''
+            sf: 'calendar'
           },
           {
             title: 'Localhost :3000',
             url: 'http://localhost:3000',
-            mode: 'sf',
-            sf: 'desktopcomputer',
-            customSf: ''
+            sf: 'desktopcomputer'
           }
-        ])
+        ]
       });
 
       /* ==========================================================================
-         2. Utils: Pure Helpers for Strings, URLs, Files, Timers, and DOM
+         2. Utils: URL Normalization, Sanitization, Escaping & SVG Preview Icons
          ========================================================================== */
       const Utils = {
-        $(selector, root = document) {
-          return root.querySelector(selector);
-        },
-
-        $$(selector, root = document) {
-          return Array.from(root.querySelectorAll(selector));
-        },
-
         createId(prefix = 'id') {
-          if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-            return crypto.randomUUID();
-          }
-          return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+          return `${prefix}_${Math.random().toString(36).slice(2, 9)}_${Date.now().toString(36)}`;
         },
 
-        escapeAppleScript(str) {
-          return String(str ?? '')
+        escapeHtml(value) {
+          return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        },
+
+        escapeAppleScript(value) {
+          return String(value ?? '')
             .replace(/\\/g, '\\\\')
             .replace(/"/g, '\\"')
             .replace(/\r?\n/g, ' ');
-        },
-
-        unescapeAppleScript(str) {
-          return String(str ?? '')
-            .replace(/\\"/g, '"')
-            .replace(/\\\\/g, '\\');
-        },
-
-        escapeHtml(str) {
-          return String(str ?? '')
-            .replace(/&/g, '&amp;')
-            .replace(/"/g, '&quot;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
         },
 
         sanitizeAppName(rawName) {
@@ -528,13 +441,71 @@
           return cleaned || CONFIG.DEFAULT_APP_NAME;
         },
 
-        extractPublicHostname(rawUrl) {
+        isPrivateOrLocalHost(hostname) {
+          const host = String(hostname ?? '').toLowerCase();
+          if (!host) return false;
+          if (
+            host === 'localhost' ||
+            host === '127.0.0.1' ||
+            host === '0.0.0.0' ||
+            host.endsWith('.local') ||
+            host.endsWith('.test') ||
+            host.endsWith('.lan')
+          ) {
+            return true;
+          }
+          // Private IPv4 ranges: 10.x.x.x, 172.16-31.x.x, 192.168.x.x
+          const ipv4Match = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+          if (ipv4Match) {
+            const a = Number(ipv4Match[1]);
+            const b = Number(ipv4Match[2]);
+            if (a === 10) return true;
+            if (a === 172 && b >= 16 && b <= 31) return true;
+            if (a === 192 && b === 168) return true;
+          }
+          return false;
+        },
+
+        hasValidPublicDomain(hostname) {
+          const host = String(hostname ?? '').toLowerCase();
+          if (!host || this.isPrivateOrLocalHost(host)) return false;
+          if (!/\.[a-zA-Z]{2,}$/.test(host)) return false;
+          const labels = host.split('.');
+          if (labels.length < 2) return false;
+          return labels.every((label) => /^[a-z0-9-]+$/.test(label) && !label.startsWith('-') && !label.endsWith('-'));
+        },
+
+        normalizeUrl(rawUrl) {
           const trimmed = String(rawUrl ?? '').trim();
-          if (!trimmed) return null;
+          if (!trimmed) return '';
+
+          // Keep explicit URI schemes intact (http://, https://, obsidian://, slack://, etc.)
+          if (/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(trimmed)) {
+            return trimmed;
+          }
+
+          // Extract authority before path/query/hash to inspect host
+          const authority = trimmed.split(/[/?#]/)[0];
+          const bareHost = authority.replace(/:\d+$/, '').toLowerCase();
+
+          if (this.isPrivateOrLocalHost(bareHost)) {
+            return `http://${trimmed}`;
+          }
+
+          if (this.hasValidPublicDomain(bareHost)) {
+            return `https://${trimmed}`;
+          }
+
+          return trimmed;
+        },
+
+        getPublicHostnameForFavicon(rawUrl) {
+          const normalized = this.normalizeUrl(rawUrl);
+          if (!normalized) return null;
 
           let parsed;
           try {
-            parsed = new URL(trimmed);
+            parsed = new URL(normalized);
           } catch {
             return null;
           }
@@ -543,298 +514,222 @@
             return null;
           }
 
-          const host = parsed.hostname.toLowerCase();
-          if (
-            !host ||
-            host === 'localhost' ||
-            host.endsWith('.localhost') ||
-            host.endsWith('.local') ||
-            host.endsWith('.lan') ||
-            !host.includes('.')
-          ) {
+          const hostname = parsed.hostname.toLowerCase();
+          if (!this.hasValidPublicDomain(hostname)) {
             return null;
           }
 
-          // Reject IPv4 and IPv6 addresses
-          if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.startsWith('[') || host.includes(':')) {
-            return null;
-          }
-
-          return host;
-        },
-
-        debounce(fn, delayMs) {
-          let timer = null;
-          const debounced = (...args) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => fn(...args), delayMs);
-          };
-          debounced.cancel = () => clearTimeout(timer);
-          return debounced;
-        },
-
-        downloadTextFile(filename, content) {
-          const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = filename;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          URL.revokeObjectURL(url);
-        },
-
-        readFileAsText(file) {
-          return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(String(reader.result ?? ''));
-            reader.onerror = () => reject(new Error('Failed to read file as text.'));
-            reader.readAsText(file);
-          });
-        },
-
-        readFileAsDataURL(file) {
-          return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(String(reader.result ?? ''));
-            reader.onerror = () => reject(new Error('Failed to read image file.'));
-            reader.readAsDataURL(file);
-          });
-        },
-
-        async copyToClipboard(text) {
-          if (navigator.clipboard && window.isSecureContext) {
-            try {
-              await navigator.clipboard.writeText(text);
-              return true;
-            } catch {
-              // Fallback to execCommand below
-            }
-          }
-          const textarea = document.createElement('textarea');
-          textarea.value = text;
-          textarea.style.position = 'fixed';
-          textarea.style.left = '-9999px';
-          document.body.appendChild(textarea);
-          textarea.select();
-          let ok = false;
-          try {
-            ok = document.execCommand('copy');
-          } catch {
-            ok = false;
-          }
-          document.body.removeChild(textarea);
-          return ok;
-        },
-
-        isPresetSymbol(symbolName) {
-          return CONFIG.SF_SYMBOLS.some((s) => s.name === symbolName);
-        },
-
-        getSymbolGlyph(symbolName) {
-          const found = CONFIG.SF_SYMBOLS.find((s) => s.name === symbolName);
-          return found ? found.glyph : CONFIG.SF_SYMBOLS[0].glyph;
+          return hostname;
         },
 
         isBase64ImageSpec(spec) {
-          const trimmed = String(spec ?? '').trim();
-          return (
-            trimmed.startsWith('data:image/') ||
-            trimmed.startsWith('base64:') ||
-            trimmed.startsWith('iVBOR')
-          );
+          const s = String(spec ?? '').trim();
+          return s.startsWith('data:image/') || s.startsWith('base64:') || s.startsWith('iVBOR');
         },
 
         normalizeToPngDataUrl(spec) {
-          const trimmed = String(spec ?? '').trim();
-          if (trimmed.startsWith('data:image/')) return trimmed;
-          if (trimmed.startsWith('base64:')) {
-            return `data:image/png;base64,${trimmed.slice(7).trim()}`;
-          }
-          if (trimmed.startsWith('iVBOR')) {
-            return `data:image/png;base64,${trimmed}`;
-          }
+          const s = String(spec ?? '').trim();
+          if (s.startsWith('data:image/')) return s;
+          if (s.startsWith('base64:')) return `data:image/png;base64,${s.slice(7)}`;
+          if (s.startsWith('iVBOR')) return `data:image/png;base64,${s}`;
           return '';
+        },
+
+        debounce(fn, waitMs) {
+          let timer = null;
+          return (...args) => {
+            clearTimeout(timer);
+            timer = setTimeout(() => fn(...args), waitMs);
+          };
+        },
+
+        renderSfPreviewSvg(symbolName, sizeClass = 'w-4 h-4') {
+          const name = String(symbolName ?? 'globe').trim();
+          const paths = {
+            globe: '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/>',
+            'link.circle.fill': '<circle cx="12" cy="12" r="9"/><path d="M10 13a3 3 0 0 0 4.24 0l2-2a3 3 0 0 0-4.24-4.24l-1 1M14 11a3 3 0 0 0-4.24 0l-2 2a3 3 0 0 0 4.24 4.24l1-1"/>',
+            'star.fill': '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+            'bookmark.fill': '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+            'bolt.fill': '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+            'folder.fill': '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+            'terminal.fill': '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+            'chevron.left.forwardslash.chevron.right': '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/>',
+            'envelope.fill': '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+            calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+            desktopcomputer: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+            'cloud.fill': '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+            'paperplane.fill': '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+            'hammer.fill': '<path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/>',
+            sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+            'gearshape.fill': '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+            'house.fill': '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'
+          };
+          const inner = paths[name] || paths.globe;
+          return `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
         }
       };
 
       /* ==========================================================================
-         3. ImageProcessor: HTML5 Canvas Image Resizing & Base64 PNG Pipeline
+         3. ImageProcessor: Transparent 32x32 Canvas Resizer & PNG Encoder
          ========================================================================== */
       const ImageProcessor = {
-        resizeImageToPngDataUrl(img, size = CONFIG.ICON_RESIZE_PX) {
-          const canvas = document.createElement('canvas');
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
+        resizeImageElementToPngDataUrl(img, targetSize = CONFIG.ICON_RESIZE_PX) {
+          const srcWidth = img.naturalWidth || img.width || 0;
+          const srcHeight = img.naturalHeight || img.height || 0;
 
-          ctx.clearRect(0, 0, size, size);
+          if (srcWidth < 1 || srcHeight < 1) {
+            throw new Error('Invalid image dimensions');
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = targetSize;
+          canvas.height = targetSize;
+
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, targetSize, targetSize);
           ctx.imageSmoothingEnabled = true;
           ctx.imageSmoothingQuality = 'high';
 
-          const srcW = img.naturalWidth || img.width || size;
-          const srcH = img.naturalHeight || img.height || size;
-          if (srcW <= 0 || srcH <= 0) {
-            throw new Error('Image has invalid zero dimensions.');
-          }
+          const scale = Math.min(targetSize / srcWidth, targetSize / srcHeight);
+          const drawWidth = Math.round(srcWidth * scale);
+          const drawHeight = Math.round(srcHeight * scale);
+          const offsetX = Math.floor((targetSize - drawWidth) / 2);
+          const offsetY = Math.floor((targetSize - drawHeight) / 2);
 
-          const scale = Math.min(size / srcW, size / srcH);
-          const drawW = Math.max(1, Math.round(srcW * scale));
-          const drawH = Math.max(1, Math.round(srcH * scale));
-          const offsetX = Math.floor((size - drawW) / 2);
-          const offsetY = Math.floor((size - drawH) / 2);
+          ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
 
-          ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
-
-          // Verify the canvas actually has non-transparent pixels
-          const pixels = ctx.getImageData(0, 0, size, size).data;
-          let hasVisiblePixel = false;
-          for (let i = 3; i < pixels.length; i += 4) {
-            if (pixels[i] > 0) {
-              hasVisiblePixel = true;
-              break;
-            }
-          }
-          if (!hasVisiblePixel) {
-            throw new Error('Image contains no visible pixels.');
-          }
-
-          return canvas.toDataURL('image/png');
+          return {
+            dataUrl: canvas.toDataURL('image/png'),
+            srcWidth,
+            srcHeight
+          };
         },
 
-        async processFileUpload(file, size = CONFIG.ICON_RESIZE_PX) {
-          if (!file || !file.type.startsWith('image/')) {
-            throw new Error('Please choose a valid image file (PNG, JPEG, SVG, WebP).');
-          }
-          const dataUrl = await Utils.readFileAsDataURL(file);
+        loadAndResizeFromObjectUrl(objectUrl, targetSize = CONFIG.ICON_RESIZE_PX, minDimension = 1) {
           return new Promise((resolve, reject) => {
             const img = new Image();
             img.onload = () => {
               try {
-                resolve(this.resizeImageToPngDataUrl(img, size));
+                const w = img.naturalWidth || img.width || 0;
+                const h = img.naturalHeight || img.height || 0;
+                if (w < minDimension || h < minDimension) {
+                  reject(new Error(`Image too small (${w}x${h})`));
+                  return;
+                }
+                const result = this.resizeImageElementToPngDataUrl(img, targetSize);
+                resolve(result);
               } catch (err) {
                 reject(err);
               }
             };
-            img.onerror = () => reject(new Error('Unable to decode the uploaded image file.'));
-            img.src = dataUrl;
+            img.onerror = () => reject(new Error('Failed to decode image'));
+            img.src = objectUrl;
           });
         },
 
-        fetchCorsImageAsPngDataUrl(url, size = CONFIG.ICON_RESIZE_PX) {
-          return new Promise((resolve, reject) => {
-            const img = new Image();
-            img.crossOrigin = 'anonymous';
-            img.onload = () => {
-              try {
-                resolve({
-                  dataUrl: this.resizeImageToPngDataUrl(img, size),
-                  naturalWidth: img.naturalWidth || 0,
-                  naturalHeight: img.naturalHeight || 0
-                });
-              } catch (err) {
-                reject(err);
-              }
-            };
-            img.onerror = () => reject(new Error('Failed to load remote image via CORS.'));
-            img.src = url;
-          });
+        async resizeFileToPngDataUrl(file, targetSize = CONFIG.ICON_RESIZE_PX) {
+          const objectUrl = URL.createObjectURL(file);
+          try {
+            const result = await this.loadAndResizeFromObjectUrl(objectUrl, targetSize, 1);
+            return result.dataUrl;
+          } finally {
+            URL.revokeObjectURL(objectUrl);
+          }
         }
       };
 
       /* ==========================================================================
-         4. FaviconService: Cached Public Domain Favicon Fetcher & Resizer
+         4. FaviconService: Cached Multi-Provider CORS Favicon Fetcher
          ========================================================================== */
       const FaviconService = (() => {
         const cache = new Map();
         const inFlight = new Map();
 
-        async function fetchFromIcon0(hostname) {
-          const endpoint = `https://icon0.eu/api/icon?url=${encodeURIComponent(hostname)}&size=64`;
-          const response = await fetch(endpoint, { mode: 'cors' });
-          if (!response.ok) {
-            throw new Error('icon0 HTTP error');
-          }
+        async function tryFetchEndpoint(endpointUrl, rejectFallbackHeader = false) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), CONFIG.FAVICON_TIMEOUT_MS);
 
-          // Reject generic fallback headers or SVG monogram placeholders
-          if (response.headers.get('X-Icons-Fallback') === '1') {
-            throw new Error('icon0 generic fallback header');
-          }
-
-          const contentType = (response.headers.get('content-type') || '').toLowerCase();
-          if (!contentType.startsWith('image/') || contentType.includes('svg')) {
-            throw new Error('icon0 returned non-raster or SVG monogram fallback');
-          }
-
-          const blob = await response.blob();
-          const objectUrl = URL.createObjectURL(blob);
           try {
-            const res = await ImageProcessor.fetchCorsImageAsPngDataUrl(objectUrl, CONFIG.ICON_RESIZE_PX);
-            return res.dataUrl;
-          } finally {
-            URL.revokeObjectURL(objectUrl);
-          }
-        }
+            const response = await fetch(endpointUrl, {
+              mode: 'cors',
+              signal: controller.signal
+            });
 
-        async function fetchFromGoogleS2(hostname) {
-          const endpoint = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostname)}&sz=64`;
-          return new Promise((resolve, reject) => {
-            const img = new Image();
-            img.crossOrigin = 'anonymous';
-            img.onload = () => {
-              try {
-                // Google S2 returns a 16x16 generic globe when no favicon exists for a domain
-                if ((img.naturalWidth || 0) <= 16) {
-                  reject(new Error('Google S2 returned generic 16x16 globe fallback'));
-                  return;
-                }
-                resolve(ImageProcessor.resizeImageToPngDataUrl(img, CONFIG.ICON_RESIZE_PX));
-              } catch (err) {
-                reject(err);
-              }
-            };
-            img.onerror = () => reject(new Error('Google S2 load failed'));
-            img.src = endpoint;
-          });
-        }
-
-        async function resolveDomain(hostname) {
-          if (cache.has(hostname)) {
-            return cache.get(hostname);
-          }
-          if (inFlight.has(hostname)) {
-            return inFlight.get(hostname);
-          }
-
-          const promise = (async () => {
-            try {
-              const dataUrl = await fetchFromIcon0(hostname);
-              const result = { available: true, dataUrl };
-              cache.set(hostname, result);
-              return result;
-            } catch {
-              try {
-                const dataUrl = await fetchFromGoogleS2(hostname);
-                const result = { available: true, dataUrl };
-                cache.set(hostname, result);
-                return result;
-              } catch {
-                const result = { available: false, dataUrl: null };
-                cache.set(hostname, result);
-                return result;
-              }
-            } finally {
-              inFlight.delete(hostname);
+            if (!response.ok) {
+              throw new Error(`HTTP ${response.status}`);
             }
-          })();
 
-          inFlight.set(hostname, promise);
-          return promise;
+            if (rejectFallbackHeader && response.headers.get('X-Icons-Fallback') === '1') {
+              throw new Error('Fallback placeholder header detected');
+            }
+
+            const blob = await response.blob();
+            if (!blob || blob.size === 0) {
+              throw new Error('Empty image response');
+            }
+
+            const objectUrl = URL.createObjectURL(blob);
+            try {
+              const resized = await ImageProcessor.loadAndResizeFromObjectUrl(
+                objectUrl,
+                CONFIG.ICON_RESIZE_PX,
+                CONFIG.MIN_FAVICON_PX
+              );
+              return resized.dataUrl;
+            } finally {
+              URL.revokeObjectURL(objectUrl);
+            }
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+
+        async function fetchForDomain(domain) {
+          if (!domain) {
+            return { available: false, dataUrl: null };
+          }
+
+          if (cache.has(domain)) {
+            return cache.get(domain);
+          }
+
+          if (inFlight.has(domain)) {
+            return inFlight.get(domain);
+          }
+
+          const encoded = encodeURIComponent(domain);
+          const endpoints = [
+            { url: `https://icon0.eu/domain/${encoded}?sz=64`, rejectFallback: true },
+            { url: `https://icons.duckduckgo.com/ip3/${encoded}.ico`, rejectFallback: false },
+            { url: `https://icon.horse/icon/${encoded}`, rejectFallback: false },
+            { url: `https://unavatar.io/${encoded}?fallback=false`, rejectFallback: false }
+          ];
+
+          const task = (async () => {
+            for (const ep of endpoints) {
+              try {
+                const dataUrl = await tryFetchEndpoint(ep.url, ep.rejectFallback);
+                const resolved = { available: true, dataUrl };
+                cache.set(domain, resolved);
+                return resolved;
+              } catch {
+                // Proceed to next endpoint in fallback chain
+              }
+            }
+
+            const unavailable = { available: false, dataUrl: null };
+            cache.set(domain, unavailable);
+            return unavailable;
+          })().finally(() => {
+            inFlight.delete(domain);
+          });
+
+          inFlight.set(domain, task);
+          return task;
         }
 
         return {
-          resolveDomain
+          fetchForDomain
         };
       })();
 
@@ -842,7 +737,7 @@
          5. AppleScriptCodec: Anchored Script Generator & Round-Trip Parser
          ========================================================================== */
       const AppleScriptCodec = {
-        resolveIconSpec(iconState, defaultSf = 'globe') {
+        resolveIconSpec(iconState, fallbackSf = 'globe') {
           if (iconState.useFavicon && iconState.favicon && iconState.favicon.dataUrl) {
             return iconState.favicon.dataUrl;
           }
@@ -850,226 +745,223 @@
             return iconState.pngDataUrl;
           }
           if (iconState.mode === 'custom-sf') {
-            return String(iconState.customSf ?? '').trim() || defaultSf;
+            return String(iconState.customSf ?? '').trim() || fallbackSf;
           }
-          return iconState.sf || defaultSf;
+          return iconState.sf || fallbackSf;
         },
 
         generate(state) {
           const safeAppName = Utils.sanitizeAppName(state.appName);
-          const traySpec = this.resolveIconSpec(state.tray, 'globe');
-          const trayMeta = JSON.stringify({
+          const trayIconSpec = Utils.escapeAppleScript(this.resolveIconSpec(state.tray, 'globe'));
+          const trayMetaJson = JSON.stringify({
             mode: state.tray.mode,
             sf: state.tray.sf,
             customSf: state.tray.customSf
           });
 
-          const itemLines = state.items.map((item, idx) => {
-            const title = Utils.escapeAppleScript(item.title.trim() || 'Untitled Link');
-            const url = Utils.escapeAppleScript(item.url.trim() || 'https://example.com');
-            const iconSpec = Utils.escapeAppleScript(this.resolveIconSpec(item, 'globe'));
-            const itemMeta = JSON.stringify({
+          const itemBlocks = state.items.map((item, index) => {
+            const safeTitle = Utils.escapeAppleScript(item.title.trim() || 'Untitled Link');
+            const normalizedUrl = Utils.normalizeUrl(item.url) || 'https://example.com';
+            const safeUrl = Utils.escapeAppleScript(normalizedUrl);
+            const safeIcon = Utils.escapeAppleScript(this.resolveIconSpec(item, 'globe'));
+            const itemMetaJson = JSON.stringify({
               mode: item.useFavicon && item.favicon?.dataUrl ? 'favicon' : item.mode,
               sf: item.sf,
               customSf: item.customSf
             });
-            const trailingComma = idx < state.items.length - 1 ? ', ¬' : '}';
-            return `\t-- @item: ${itemMeta}\n\t{title:"${title}", url:"${url}", icon:"${iconSpec}"}${trailingComma}`;
+            const suffix = index < state.items.length - 1 ? ', ¬' : '}';
+            return `\t-- @item ${itemMetaJson}\n\t{title:"${safeTitle}", url:"${safeUrl}", icon:"${safeIcon}"}${suffix}`;
           });
 
-          const itemsBlock = itemLines.length > 0
-            ? `property bookmarkList : {¬\n${itemLines.join('\n')}`
-            : `property bookmarkList : {}`;
+          const bookmarkListBody =
+            itemBlocks.length > 0
+              ? `property bookmarkList : {¬\n${itemBlocks.join('\n')}`
+              : 'property bookmarkList : {}';
 
-          return `use AppleScript version "2.4"
-use framework "Foundation"
-use framework "AppKit"
-use scripting additions
-
-${CONFIG.ANCHORS.CONFIG_START}
--- @schema: 1
--- @appName: ${safeAppName}
--- @trayMeta: ${trayMeta}
-property appName : "${Utils.escapeAppleScript(safeAppName)}"
-property trayIconSpec : "${Utils.escapeAppleScript(traySpec)}"
-${CONFIG.ANCHORS.ITEMS_START}
-${itemsBlock}
-${CONFIG.ANCHORS.ITEMS_END}
-${CONFIG.ANCHORS.CONFIG_END}
-
-property statusItem : missing value
-
-on run
-\tmy performSelectorOnMainThread:"setupMenuBar" withObject:(missing value) waitUntilDone:true
-end run
-
-on setupMenuBar()
-\tset bar to current application's NSStatusBar's systemStatusBar()
-\tset statusItem to bar's statusItemWithLength:(current application's NSVariableStatusItemLength)
-\t
-\t-- Set the top menu bar tray icon (${CONFIG.TRAY_PT_SIZE}x${CONFIG.TRAY_PT_SIZE} pt)
-\tset barImg to my loadIcon(trayIconSpec, appName, ${CONFIG.TRAY_PT_SIZE})
-\tif barImg is not missing value then
-\t\tstatusItem's button()'s setImage:barImg
-\telse
-\t\tstatusItem's button()'s setTitle:appName
-\tend if
-\t
-\t-- Build the dropdown menu (using statusMenu to avoid reserved word "menu")
-\tset statusMenu to current application's NSMenu's alloc()'s init()
-\t
-\trepeat with i from 1 to count of bookmarkList
-\t\tset entry to item i of bookmarkList
-\t\tset entryTitle to title of entry
-\t\tset entryIcon to icon of entry
-\t\t
-\t\tset menuEntry to (current application's NSMenuItem's alloc()'s initWithTitle:entryTitle action:"openLink:" keyEquivalent:"")
-\t\tmenuEntry's setTarget:me
-\t\tmenuEntry's setTag:i
-\t\t
-\t\tset rowImg to my loadIcon(entryIcon, entryTitle, ${CONFIG.ROW_PT_SIZE})
-\t\tif rowImg is not missing value then
-\t\t\tmenuEntry's setImage:rowImg
-\t\tend if
-\t\t
-\t\tstatusMenu's addItem:menuEntry
-\tend repeat
-\t
-\tstatusMenu's addItem:(current application's NSMenuItem's separatorItem())
-\t
-\tset quitItem to (current application's NSMenuItem's alloc()'s initWithTitle:"Quit" action:"terminateApp:" keyEquivalent:"q")
-\tquitItem's setTarget:me
-\tstatusMenu's addItem:quitItem
-\t
-\tstatusItem's setMenu:statusMenu
-end setupMenuBar
-
-on loadIcon(iconSpec, descText, targetSize)
-\tif iconSpec is "" then return missing value
-\t
-\tif iconSpec starts with "/" then
-\t\t-- Load local image file and scale to targetSize pt
-\t\tset customImg to current application's NSImage's alloc()'s initWithContentsOfFile:iconSpec
-\t\tif customImg is not missing value then
-\t\t\tcustomImg's setSize:(current application's NSMakeSize(targetSize, targetSize))
-\t\tend if
-\t\treturn customImg
-\t\t
-\telse if (iconSpec starts with "data:") or (iconSpec starts with "base64:") or (iconSpec starts with "iVBOR") then
-\t\t-- Decode Base64 PNG string and scale to targetSize pt
-\t\tset rawB64 to iconSpec
-\t\tif rawB64 starts with "data:" then
-\t\t\tset oldDelims to AppleScript's text item delimiters
-\t\t\tset AppleScript's text item delimiters to ","
-\t\t\tset rawB64 to text item 2 of rawB64
-\t\t\tset AppleScript's text item delimiters to oldDelims
-\t\telse if rawB64 starts with "base64:" then
-\t\t\tset rawB64 to text 8 thru -1 of rawB64
-\t\tend if
-\t\t
-\t\tset imgData to current application's NSData's alloc()'s initWithBase64EncodedString:rawB64 options:(current application's NSDataBase64DecodingIgnoreUnknownCharacters)
-\t\tif imgData is not missing value then
-\t\t\tset b64Img to current application's NSImage's alloc()'s initWithData:imgData
-\t\t\tif b64Img is not missing value then
-\t\t\t\tb64Img's setSize:(current application's NSMakeSize(targetSize, targetSize))
-\t\t\tend if
-\t\t\treturn b64Img
-\t\tend if
-\t\treturn missing value
-\t\t
-\telse
-\t\t-- Load built-in macOS SF Symbol
-\t\tset symImg to current application's NSImage's imageWithSystemSymbolName:iconSpec accessibilityDescription:descText
-\t\tif symImg is not missing value then
-\t\t\tsymImg's setTemplate:true
-\t\tend if
-\t\treturn symImg
-\tend if
-end loadIcon
-
-on openLink:sender
-\tset idx to (sender's tag()) as integer
-\tset targetURL to url of item idx of bookmarkList
-\tset nsURL to current application's NSURL's URLWithString:targetURL
-\tif nsURL is not missing value then
-\t\tcurrent application's NSWorkspace's sharedWorkspace()'s openURL:nsURL
-\tend if
-end openLink:
-
-on terminateApp:sender
-\tcurrent application's NSApp's terminate:me
-end terminateApp:`;
+          return [
+            'use AppleScript version "2.4"',
+            'use framework "Foundation"',
+            'use framework "AppKit"',
+            'use scripting additions',
+            '',
+            CONFIG.ANCHOR_CONFIG_START,
+            `property appTitle : "${Utils.escapeAppleScript(safeAppName)}"`,
+            `-- @trayMeta ${trayMetaJson}`,
+            `property menuBarSymbol : "${trayIconSpec}"`,
+            CONFIG.ANCHOR_ITEMS_START,
+            bookmarkListBody,
+            CONFIG.ANCHOR_ITEMS_END,
+            CONFIG.ANCHOR_CONFIG_END,
+            '',
+            'property statusItem : missing value',
+            '',
+            'on run',
+            '\tmy performSelectorOnMainThread:"setupMenuBar" withObject:(missing value) waitUntilDone:true',
+            'end run',
+            '',
+            'on setupMenuBar()',
+            '\tset bar to current application\'s NSStatusBar\'s systemStatusBar()',
+            '\tset statusItem to bar\'s statusItemWithLength:(current application\'s NSVariableStatusItemLength)',
+            '\t',
+            '\t-- Configure main menu bar icon (18x18 pt)',
+            '\tset barImg to my loadIcon(menuBarSymbol, appTitle, 18)',
+            '\tif barImg is not missing value then',
+            '\t\tstatusItem\'s button()\'s setImage:barImg',
+            '\telse',
+            '\t\tstatusItem\'s button()\'s setTitle:appTitle',
+            '\tend if',
+            '\t',
+            '\t-- Build dropdown menu',
+            '\tset statusMenu to current application\'s NSMenu\'s alloc()\'s init()',
+            '\t',
+            '\trepeat with i from 1 to count of bookmarkList',
+            '\t\tset entry to item i of bookmarkList',
+            '\t\tset entryTitle to title of entry',
+            '\t\tset entryIcon to icon of entry',
+            '\t\t',
+            '\t\tset menuEntry to (current application\'s NSMenuItem\'s alloc()\'s initWithTitle:entryTitle action:"openLink:" keyEquivalent:"")',
+            '\t\tmenuEntry\'s setTarget:me',
+            '\t\tmenuEntry\'s setTag:i',
+            '\t\t',
+            '\t\tset rowImg to my loadIcon(entryIcon, entryTitle, 16)',
+            '\t\tif rowImg is not missing value then',
+            '\t\t\tmenuEntry\'s setImage:rowImg',
+            '\t\tend if',
+            '\t\t',
+            '\t\tstatusMenu\'s addItem:menuEntry',
+            '\tend repeat',
+            '\t',
+            '\tstatusMenu\'s addItem:(current application\'s NSMenuItem\'s separatorItem())',
+            '\t',
+            '\tset quitItem to (current application\'s NSMenuItem\'s alloc()\'s initWithTitle:("Quit " & appTitle) action:"terminateApp:" keyEquivalent:"q")',
+            '\tquitItem\'s setTarget:me',
+            '\tstatusMenu\'s addItem:quitItem',
+            '\t',
+            '\tstatusItem\'s setMenu:statusMenu',
+            'end setupMenuBar',
+            '',
+            'on loadIcon(iconSpec, descText, ptSize)',
+            '\tif iconSpec is "" then return missing value',
+            '\t',
+            '\tif (iconSpec starts with "data:image/") or (iconSpec starts with "base64:") or (iconSpec starts with "iVBOR") then',
+            '\t\tset rawB64 to iconSpec',
+            '\t\tif rawB64 starts with "data:" then',
+            '\t\t\tset oldDelims to AppleScript\'s text item delimiters',
+            '\t\t\tset AppleScript\'s text item delimiters to ","',
+            '\t\t\tset rawB64 to text item 2 of rawB64',
+            '\t\t\tset AppleScript\'s text item delimiters to oldDelims',
+            '\t\telse if rawB64 starts with "base64:" then',
+            '\t\t\tset rawB64 to text 8 thru -1 of rawB64',
+            '\t\tend if',
+            '\t\t',
+            '\t\tset imgData to current application\'s NSData\'s alloc()\'s initWithBase64EncodedString:rawB64 options:(current application\'s NSDataBase64DecodingIgnoreUnknownCharacters)',
+            '\t\tif imgData is not missing value then',
+            '\t\t\tset b64Img to current application\'s NSImage\'s alloc()\'s initWithData:imgData',
+            '\t\t\tif b64Img is not missing value then',
+            '\t\t\t\tb64Img\'s setSize:(current application\'s NSMakeSize(ptSize, ptSize))',
+            '\t\t\tend if',
+            '\t\t\treturn b64Img',
+            '\t\tend if',
+            '\t\treturn missing value',
+            '\telse',
+            '\t\tset symImg to current application\'s NSImage\'s imageWithSystemSymbolName:iconSpec accessibilityDescription:descText',
+            '\t\tif symImg is not missing value then',
+            '\t\t\tsymImg\'s setTemplate:true',
+            '\t\tend if',
+            '\t\treturn symImg',
+            '\tend if',
+            'end loadIcon',
+            '',
+            'on openLink:sender',
+            '\tset idx to (sender\'s tag()) as integer',
+            '\tset targetURL to url of item idx of bookmarkList',
+            '\tset nsURL to current application\'s NSURL\'s URLWithString:targetURL',
+            '\tif nsURL is not missing value then',
+            '\t\tcurrent application\'s NSWorkspace\'s sharedWorkspace()\'s openURL:nsURL',
+            '\tend if',
+            'end openLink:',
+            '',
+            'on terminateApp:sender',
+            '\tcurrent application\'s NSApp\'s terminate:me',
+            'end terminateApp:'
+          ].join('\n');
         },
 
-        /**
-         * Parse an uploaded .applescript file back into structured state.
-         * Supports both anchored scripts and unanchored scripts edited in Script Editor.
-         */
-        parse(rawContent) {
-          const text = String(rawContent ?? '');
-          if (!text.trim()) {
-            throw new Error('The uploaded file is empty.');
+        unescapeAppleScript(str) {
+          return String(str ?? '')
+            .replace(/\\"/g, '"')
+            .replace(/\\\\/g, '\\');
+        },
+
+        hydrateIcon(iconSpec, meta, fallbackSf = 'globe') {
+          const knownSfs = new Set(CONFIG.SF_SYMBOLS.map((s) => s.value));
+          const isPng = Utils.isBase64ImageSpec(iconSpec);
+          const pngDataUrl = isPng ? Utils.normalizeToPngDataUrl(iconSpec) : '';
+
+          if (isPng) {
+            return {
+              mode: 'png',
+              sf: meta?.sf && knownSfs.has(meta.sf) ? meta.sf : fallbackSf,
+              customSf: meta?.customSf || '',
+              pngDataUrl
+            };
           }
 
-          // Detect compiled binary .scpt files (FasdUAS header)
-          if (text.startsWith('FasdUAS')) {
-            throw new Error(
-              'Compiled binary .scpt files cannot be parsed directly. In Script Editor, choose File -> Export... with File Format: Text (.applescript) first.'
-            );
+          const sfName = String(iconSpec || meta?.sf || fallbackSf).trim();
+          if (meta?.mode === 'custom-sf' || !knownSfs.has(sfName)) {
+            return {
+              mode: 'custom-sf',
+              sf: meta?.sf && knownSfs.has(meta.sf) ? meta.sf : fallbackSf,
+              customSf: sfName,
+              pngDataUrl: ''
+            };
           }
 
-          let appName = CONFIG.DEFAULT_APP_NAME;
+          return {
+            mode: 'sf',
+            sf: sfName,
+            customSf: '',
+            pngDataUrl: ''
+          };
+        },
+
+        parse(scriptText) {
+          const text = String(scriptText ?? '');
+
+          // Extract appTitle
+          const titleMatch = text.match(/property\s+appTitle\s*:\s*"((?:\\.|[^"\\])*)"/);
+          const appName = titleMatch
+            ? Utils.sanitizeAppName(this.unescapeAppleScript(titleMatch[1]))
+            : CONFIG.DEFAULT_APP_NAME;
+
+          // Extract trayMeta & menuBarSymbol
+          const trayMetaMatch = text.match(/--\s*@trayMeta\s+(\{[^\r\n]*\})/);
           let trayMeta = null;
-          let trayIconSpec = 'globe';
-
-          // Extract anchored config block if present
-          const configStartIdx = text.indexOf(CONFIG.ANCHORS.CONFIG_START);
-          const configEndIdx = text.indexOf(CONFIG.ANCHORS.CONFIG_END);
-          const searchScope = (configStartIdx !== -1 && configEndIdx !== -1 && configEndIdx > configStartIdx)
-            ? text.slice(configStartIdx, configEndIdx)
-            : text;
-
-          // Parse @appName comment or property appName
-          const propAppMatch = searchScope.match(/property\s+appName\s*:\s*"((?:\\.|[^"\\])*)"/);
-          const metaAppMatch = searchScope.match(/--\s*@appName:\s*([^\r\n]+)/);
-          if (propAppMatch) {
-            appName = Utils.sanitizeAppName(Utils.unescapeAppleScript(propAppMatch[1]));
-          } else if (metaAppMatch) {
-            appName = Utils.sanitizeAppName(metaAppMatch[1]);
-          }
-
-          // Parse @trayMeta comment
-          const metaTrayMatch = searchScope.match(/--\s*@trayMeta:\s*(\{[^\r\n]+\})/);
-          if (metaTrayMatch) {
+          if (trayMetaMatch) {
             try {
-              trayMeta = JSON.parse(metaTrayMatch[1]);
+              trayMeta = JSON.parse(trayMetaMatch[1]);
             } catch {
               trayMeta = null;
             }
           }
 
-          // Parse property trayIconSpec (or legacy menuBarIcon / menuBarSymbol)
-          const trayPropMatch = searchScope.match(/property\s+(?:trayIconSpec|menuBarIcon|menuBarSymbol)\s*:\s*"((?:\\.|[^"\\])*)"/);
-          if (trayPropMatch) {
-            trayIconSpec = Utils.unescapeAppleScript(trayPropMatch[1]) || 'globe';
+          const traySymbolMatch = text.match(/property\s+menuBarSymbol\s*:\s*"((?:\\.|[^"\\])*)"/);
+          const rawTraySpec = traySymbolMatch ? this.unescapeAppleScript(traySymbolMatch[1]) : 'globe';
+          const tray = this.hydrateIcon(rawTraySpec, trayMeta, 'globe');
+
+          // Extract items section (between anchors if present, or fallback to bookmarkList)
+          let itemsBlock = text;
+          const startIdx = text.indexOf(CONFIG.ANCHOR_ITEMS_START);
+          const endIdx = text.indexOf(CONFIG.ANCHOR_ITEMS_END);
+          if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
+            itemsBlock = text.slice(startIdx + CONFIG.ANCHOR_ITEMS_START.length, endIdx);
           }
 
-          const trayState = this._hydrateIconState(trayIconSpec, trayMeta, 'globe');
-
-          // Extract items section
-          let itemsScope = searchScope;
-          const itemsStartIdx = searchScope.indexOf(CONFIG.ANCHORS.ITEMS_START);
-          const itemsEndIdx = searchScope.indexOf(CONFIG.ANCHORS.ITEMS_END);
-          if (itemsStartIdx !== -1 && itemsEndIdx !== -1 && itemsEndIdx > itemsStartIdx) {
-            itemsScope = searchScope.slice(itemsStartIdx, itemsEndIdx);
-          }
-
-          // Match each record {title:"...", url:"...", icon:"..."} with optional preceding -- @item: JSON hint
-          const itemRegex = /(?:--\s*@item:\s*(\{[^\r\n]+\})\s*)?\{\s*title\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*url\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*icon\s*:\s*"((?:\\.|[^"\\])*)"\s*\}/g;
-          const parsedItems = [];
+          const itemRegex = /(?:--\s*@item\s+(\{[^\r\n]*\})\s*)?\{\s*title\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*url\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*icon\s*:\s*"((?:\\.|[^"\\])*)"\s*\}/g;
+          const items = [];
           let match;
 
-          while ((match = itemRegex.exec(itemsScope)) !== null) {
+          while ((match = itemRegex.exec(itemsBlock)) !== null) {
             let itemMeta = null;
             if (match[1]) {
               try {
@@ -1079,112 +971,82 @@ end terminateApp:`;
               }
             }
 
-            const title = Utils.unescapeAppleScript(match[2]);
-            const url = Utils.unescapeAppleScript(match[3]);
-            const iconSpec = Utils.unescapeAppleScript(match[4]);
+            const title = this.unescapeAppleScript(match[2]);
+            const url = this.unescapeAppleScript(match[3]);
+            const iconSpec = this.unescapeAppleScript(match[4]);
 
-            const hydrated = this._hydrateIconState(iconSpec, itemMeta, 'globe');
-            const wasFavicon = itemMeta?.mode === 'favicon' && Utils.isBase64ImageSpec(iconSpec);
-            const normalizedPng = Utils.normalizeToPngDataUrl(iconSpec);
+            const isFaviconMode = itemMeta?.mode === 'favicon' && Utils.isBase64ImageSpec(iconSpec);
+            const hydrated = this.hydrateIcon(iconSpec, itemMeta, 'globe');
+            const faviconPng = isFaviconMode ? Utils.normalizeToPngDataUrl(iconSpec) : null;
+            const domain = Utils.getPublicHostnameForFavicon(url) || '';
 
-            parsedItems.push({
+            items.push({
               id: Utils.createId('item'),
               title,
               url,
-              mode: wasFavicon ? (hydrated.sf ? 'sf' : 'sf') : hydrated.mode,
+              mode: isFaviconMode ? 'sf' : hydrated.mode,
               sf: hydrated.sf,
               customSf: hydrated.customSf,
-              pngDataUrl: wasFavicon ? '' : hydrated.pngDataUrl,
-              useFavicon: wasFavicon,
-              favicon: wasFavicon && normalizedPng
-                ? { status: 'available', dataUrl: normalizedPng, hostname: Utils.extractPublicHostname(url) || '' }
-                : { status: 'idle', dataUrl: null, hostname: '' }
+              pngDataUrl: isFaviconMode ? '' : hydrated.pngDataUrl,
+              useFavicon: isFaviconMode,
+              favicon: isFaviconMode && faviconPng
+                ? { status: 'available', dataUrl: faviconPng, domain }
+                : { status: 'idle', dataUrl: null, domain: '' }
             });
           }
 
-          if (parsedItems.length === 0 && !trayPropMatch && configStartIdx === -1) {
-            throw new Error('Could not find a valid bookmarkList or menu bar configuration in this file.');
+          if (!titleMatch && !traySymbolMatch && items.length === 0) {
+            throw new Error('No recognizable menu bar launcher entries found in file.');
           }
 
           return {
             appName,
-            tray: trayState,
-            items: parsedItems
-          };
-        },
-
-        _hydrateIconState(iconSpec, meta, fallbackSf) {
-          const isB64 = Utils.isBase64ImageSpec(iconSpec);
-          const pngDataUrl = isB64 ? Utils.normalizeToPngDataUrl(iconSpec) : '';
-
-          if (isB64) {
-            const presetSf = meta?.sf && Utils.isPresetSymbol(meta.sf) ? meta.sf : fallbackSf;
-            return {
-              mode: 'png',
-              sf: presetSf,
-              customSf: meta?.customSf || '',
-              pngDataUrl
-            };
-          }
-
-          const symbolValue = iconSpec || meta?.customSf || meta?.sf || fallbackSf;
-          if (Utils.isPresetSymbol(symbolValue)) {
-            return {
-              mode: 'sf',
-              sf: symbolValue,
-              customSf: meta?.customSf || '',
-              pngDataUrl: ''
-            };
-          }
-
-          return {
-            mode: 'custom-sf',
-            sf: meta?.sf && Utils.isPresetSymbol(meta.sf) ? meta.sf : fallbackSf,
-            customSf: symbolValue,
-            pngDataUrl: ''
+            tray,
+            items
           };
         }
       };
 
       /* ==========================================================================
-         6. Store: Reactive State Container with Granular Change Scopes
+         6. Store: Centralized Reactive State Management
          ========================================================================== */
       const Store = (() => {
-        const listeners = new Set();
-
-        function createInitialItems() {
+        function buildStarterItems() {
           return CONFIG.STARTER_ITEMS.map((starter) => ({
             id: Utils.createId('item'),
             title: starter.title,
             url: starter.url,
-            mode: starter.mode,
+            mode: 'sf',
             sf: starter.sf,
-            customSf: starter.customSf,
+            customSf: '',
             pngDataUrl: '',
             useFavicon: false,
             favicon: {
               status: 'idle',
               dataUrl: null,
-              hostname: ''
+              domain: ''
             }
           }));
         }
 
-        let state = {
-          appName: CONFIG.DEFAULT_APP_NAME,
-          previewOpen: true,
-          tray: {
-            mode: 'sf',
-            sf: 'globe',
-            customSf: '',
-            pngDataUrl: ''
-          },
-          items: createInitialItems()
-        };
+        function buildDefaultState() {
+          return {
+            appName: CONFIG.DEFAULT_APP_NAME,
+            tray: {
+              mode: 'sf',
+              sf: 'globe',
+              customSf: '',
+              pngDataUrl: ''
+            },
+            items: buildStarterItems()
+          };
+        }
 
-        // Scopes: 'all' (rebuilds lists/selectors), 'outputs' (updates preview, code, and card icon slots)
-        function emit(scope = 'outputs') {
-          listeners.forEach((listener) => listener(state, scope));
+        let state = buildDefaultState();
+        const listeners = new Set();
+
+        function notify(reason = 'update') {
+          listeners.forEach((fn) => fn(state, reason));
         }
 
         return {
@@ -1192,211 +1054,168 @@ end terminateApp:`;
             return state;
           },
 
-          subscribe(listener) {
-            listeners.add(listener);
-            return () => listeners.delete(listener);
+          subscribe(fn) {
+            listeners.add(fn);
+            return () => listeners.delete(fn);
           },
 
           setAppName(name) {
             state.appName = name;
-            emit('outputs');
-          },
-
-          togglePreview() {
-            state.previewOpen = !state.previewOpen;
-            emit('outputs');
+            notify('appName');
           },
 
           updateTray(patch) {
             state.tray = { ...state.tray, ...patch };
-            emit('all');
+            notify('tray');
           },
 
-          addItem() {
+          addItem(partial = {}) {
             const newItem = {
               id: Utils.createId('item'),
-              title: 'New Link',
-              url: 'https://example.com',
-              mode: 'sf',
-              sf: 'globe',
-              customSf: '',
-              pngDataUrl: '',
-              useFavicon: false,
-              favicon: {
-                status: 'idle',
-                dataUrl: null,
-                hostname: ''
-              }
+              title: partial.title ?? '',
+              url: partial.url ?? '',
+              mode: partial.mode ?? 'sf',
+              sf: partial.sf ?? 'globe',
+              customSf: partial.customSf ?? '',
+              pngDataUrl: partial.pngDataUrl ?? '',
+              useFavicon: Boolean(partial.useFavicon),
+              favicon: partial.favicon ?? { status: 'idle', dataUrl: null, domain: '' }
             };
-            state.items = [...state.items, newItem];
-            emit('all');
+            state.items.push(newItem);
+            notify('items-list');
             return newItem;
           },
 
-          updateItem(itemId, patch, { rebuildList = false } = {}) {
+          updateItem(itemId, patch, reason = 'item-field') {
             const idx = state.items.findIndex((it) => it.id === itemId);
             if (idx === -1) return null;
             state.items[idx] = { ...state.items[idx], ...patch };
-            emit(rebuildList ? 'all' : 'outputs');
+            notify(reason);
             return state.items[idx];
           },
 
           removeItem(itemId) {
             state.items = state.items.filter((it) => it.id !== itemId);
-            emit('all');
+            notify('items-list');
           },
 
-          moveItem(index, direction) {
-            const targetIdx = index + direction;
-            if (targetIdx < 0 || targetIdx >= state.items.length) return;
+          moveItem(itemId, direction) {
+            const idx = state.items.findIndex((it) => it.id === itemId);
+            const targetIdx = idx + direction;
+            if (idx === -1 || targetIdx < 0 || targetIdx >= state.items.length) return;
             const copy = [...state.items];
-            const [moved] = copy.splice(index, 1);
+            const [moved] = copy.splice(idx, 1);
             copy.splice(targetIdx, 0, moved);
             state.items = copy;
-            emit('all');
+            notify('items-list');
           },
 
-          importParsedState(parsed) {
-            state = {
-              ...state,
-              appName: parsed.appName,
-              tray: parsed.tray,
-              items: parsed.items
-            };
-            emit('all');
+          replaceAll(nextState) {
+            state = nextState;
+            notify('full-reset');
+          },
+
+          reset() {
+            state = buildDefaultState();
+            notify('full-reset');
           }
         };
       })();
 
       /* ==========================================================================
-         7. UIController: Rendering, Events, Favicon Sync, and Round-Trip Import
+         7. UIController: DOM Rendering, Event Wiring & Granular Row Updates
          ========================================================================== */
       const UIController = (() => {
-        const debouncedFetchers = new Map();
-        let toastTimeout = null;
+        const dom = {};
+        const itemDebouncers = new Map();
+        let dropdownOpen = true;
+        let toastTimer = null;
+
+        function cacheDom() {
+          dom.appNameInput = document.getElementById('appNameInput');
+          dom.appFileHint = document.getElementById('appFileHint');
+          dom.trayIconBadge = document.getElementById('trayIconBadge');
+          dom.traySfSelect = document.getElementById('traySfSelect');
+          dom.trayUploadBtn = document.getElementById('trayUploadBtn');
+          dom.trayPngInput = document.getElementById('trayPngInput');
+          dom.trayCustomSfWrap = document.getElementById('trayCustomSfWrap');
+          dom.trayCustomSfInput = document.getElementById('trayCustomSfInput');
+          dom.trayPngStatus = document.getElementById('trayPngStatus');
+          dom.trayPngThumb = document.getElementById('trayPngThumb');
+          dom.trayClearPngBtn = document.getElementById('trayClearPngBtn');
+
+          dom.addItemBtn = document.getElementById('addItemBtn');
+          dom.itemsContainer = document.getElementById('itemsContainer');
+
+          dom.previewTrayBtn = document.getElementById('previewTrayBtn');
+          dom.previewDropdown = document.getElementById('previewDropdown');
+          dom.previewMenuList = document.getElementById('previewMenuList');
+          dom.previewQuitBtn = document.getElementById('previewQuitBtn');
+          dom.previewQuitName = document.getElementById('previewQuitName');
+          dom.previewClock = document.getElementById('previewClock');
+
+          dom.scriptDropZone = document.getElementById('scriptDropZone');
+          dom.scriptOutputCode = document.getElementById('scriptOutputCode');
+          dom.copyScriptBtn = document.getElementById('copyScriptBtn');
+          dom.downloadScriptBtn = document.getElementById('downloadScriptBtn');
+          dom.downloadBtnName = document.getElementById('downloadBtnName');
+
+          dom.guideScriptName = document.getElementById('guideScriptName');
+          dom.guideAppBundleName = document.getElementById('guideAppBundleName');
+          dom.terminalCommandsCode = document.getElementById('terminalCommandsCode');
+          dom.copyTerminalBtn = document.getElementById('copyTerminalBtn');
+
+          dom.importScriptInput = document.getElementById('importScriptInput');
+          dom.importScriptBtn = document.getElementById('importScriptBtn');
+          dom.resetDefaultsBtn = document.getElementById('resetDefaultsBtn');
+
+          dom.toastBanner = document.getElementById('toastBanner');
+          dom.toastDot = document.getElementById('toastDot');
+          dom.toastMessage = document.getElementById('toastMessage');
+        }
 
         function showToast(message, isError = false) {
-          const banner = Utils.$('#toastBanner');
-          const box = Utils.$('#toastBox');
-          const icon = Utils.$('#toastIcon');
-          const msg = Utils.$('#toastMessage');
-
-          msg.textContent = message;
-          if (isError) {
-            box.classList.remove('border-slate-700');
-            box.classList.add('border-rose-500/60');
-            icon.classList.remove('text-sky-400');
-            icon.classList.add('text-rose-400');
-            icon.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>';
-          } else {
-            box.classList.add('border-slate-700');
-            box.classList.remove('border-rose-500/60');
-            icon.classList.add('text-sky-400');
-            icon.classList.remove('text-rose-400');
-            icon.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>';
-          }
-
-          banner.classList.remove('translate-y-20', 'opacity-0');
-          banner.classList.add('translate-y-0', 'opacity-100');
-
-          clearTimeout(toastTimeout);
-          toastTimeout = setTimeout(() => {
-            banner.classList.add('translate-y-20', 'opacity-0');
-            banner.classList.remove('translate-y-0', 'opacity-100');
-          }, 2800);
+          dom.toastMessage.textContent = message;
+          dom.toastDot.className = `w-2 h-2 rounded-full shrink-0 ${isError ? 'bg-rose-400' : 'bg-emerald-400'}`;
+          dom.toastBanner.classList.remove('hidden');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            dom.toastBanner.classList.add('hidden');
+          }, 3200);
         }
 
-        /**
-         * Build the unified Icon Selector HTML shared identically by both
-         * the Main Menu Bar Tray Icon and every Menu Item row.
-         */
-        function renderUnifiedIconSelector(iconState, targetAttr) {
-          const selectVal = iconState.mode === 'png'
-            ? 'png'
-            : iconState.mode === 'custom-sf'
-              ? 'custom-sf'
-              : iconState.sf;
+        function buildSfSelectOptionsHtml(selectedValue, isCustomMode) {
+          const opts = CONFIG.SF_SYMBOLS.map((sym) => {
+            const selected = !isCustomMode && sym.value === selectedValue ? 'selected' : '';
+            return `<option value="${Utils.escapeHtml(sym.value)}" ${selected}>${Utils.escapeHtml(sym.label)}</option>`;
+          });
+          const customSelected = isCustomMode ? 'selected' : '';
+          opts.push(`<option value="__custom__" ${customSelected}>Custom SF Symbol...</option>`);
+          return opts.join('');
+        }
 
-          const optionsHtml = [
-            ...CONFIG.SF_SYMBOLS.map(
-              (sym) => `<option value="${sym.name}" ${selectVal === sym.name ? 'selected' : ''}>${sym.label}</option>`
-            ),
-            `<option value="custom-sf" ${selectVal === 'custom-sf' ? 'selected' : ''}>Custom SF Symbol...</option>`,
-            `<option value="png" ${selectVal === 'png' ? 'selected' : ''}>Upload PNG (32x32 Base64)...</option>`
-          ].join('');
-
-          // Thumbnail preview box
-          let thumbHtml = '';
+        function renderIconVisualHtml(iconState, sizeClass = 'w-4 h-4') {
           if (iconState.useFavicon && iconState.favicon?.dataUrl) {
-            thumbHtml = `<img src="${iconState.favicon.dataUrl}" alt="Favicon preview" class="w-4 h-4 object-contain" />`;
-          } else if (iconState.mode === 'png' && iconState.pngDataUrl) {
-            thumbHtml = `<img src="${iconState.pngDataUrl}" alt="PNG preview" class="w-4 h-4 object-contain" />`;
-          } else {
-            const symName = iconState.mode === 'custom-sf'
-              ? (iconState.customSf.trim() || 'globe')
-              : iconState.sf;
-            thumbHtml = Utils.getSymbolGlyph(symName);
+            return `<img src="${iconState.favicon.dataUrl}" alt="Favicon" class="${sizeClass} rounded-sm object-contain shrink-0" />`;
           }
-
-          const isFaviconActive = Boolean(iconState.useFavicon && iconState.favicon?.dataUrl);
-
-          return `
-            <div class="space-y-2" ${targetAttr}>
-              <div class="flex items-center gap-2">
-                <div data-role="icon-thumb" class="w-9 h-9 rounded-xl bg-slate-950 border border-slate-700 flex items-center justify-center text-slate-200 shrink-0 overflow-hidden">
-                  ${thumbHtml}
-                </div>
-
-                <select
-                  data-role="icon-mode-select"
-                  ${isFaviconActive ? 'disabled' : ''}
-                  class="flex-1 min-w-0 rounded-xl border border-slate-700 ${isFaviconActive ? 'bg-slate-900 opacity-50' : 'bg-slate-950'} px-3 py-2 text-xs text-slate-100 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none transition"
-                >
-                  ${optionsHtml}
-                </select>
-              </div>
-
-              ${!isFaviconActive && iconState.mode === 'custom-sf' ? `
-                <div>
-                  <input
-                    type="text"
-                    data-role="custom-sf-input"
-                    value="${Utils.escapeHtml(iconState.customSf)}"
-                    placeholder="Enter exact SF Symbol name (e.g., paperplane.fill)"
-                    class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-mono text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"
-                  />
-                </div>
-              ` : ''}
-
-              ${!isFaviconActive && iconState.mode === 'png' ? `
-                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800">
-                  <div class="flex items-center gap-2 min-w-0">
-                    ${iconState.pngDataUrl
-                      ? `<img src="${iconState.pngDataUrl}" alt="32x32 PNG" class="w-4 h-4 object-contain rounded-sm bg-slate-900 border border-slate-700 shrink-0" />
-                         <span class="text-xs text-emerald-400 truncate">32x32 Base64 PNG ready</span>`
-                      : `<span class="text-xs text-slate-400 truncate">No PNG selected yet</span>`
-                    }
-                  </div>
-                  <label class="cursor-pointer shrink-0">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition">
-                      ${iconState.pngDataUrl ? 'Replace PNG' : 'Choose Image'}
-                    </span>
-                    <input type="file" accept="image/*" data-role="png-file-input" class="hidden" />
-                  </label>
-                </div>
-              ` : ''}
-            </div>
-          `;
+          if (iconState.mode === 'png' && iconState.pngDataUrl) {
+            return `<img src="${iconState.pngDataUrl}" alt="Icon" class="${sizeClass} rounded-sm object-contain shrink-0" />`;
+          }
+          const sfName = iconState.mode === 'custom-sf'
+            ? (iconState.customSf || 'globe')
+            : (iconState.sf || 'globe');
+          return Utils.renderSfPreviewSvg(sfName, sizeClass);
         }
 
-        function renderFaviconSectionHtml(item) {
+        function renderFaviconSlotHtml(item) {
           const fav = item.favicon || { status: 'idle', dataUrl: null };
+
           if (fav.status === 'loading') {
             return `
-              <div class="pt-1 flex items-center gap-2 text-xs text-slate-400">
-                <svg class="w-3.5 h-3.5 animate-spin text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+              <div class="inline-flex items-center gap-2 text-xs text-sky-300">
+                <svg class="w-3.5 h-3.5 animate-spin text-sky-400" viewBox="0 0 24 24" fill="none">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+                  <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
                 </svg>
                 <span>Fetching favicon...</span>
               </div>
@@ -1404,483 +1223,655 @@ end terminateApp:`;
           }
 
           if (fav.status === 'available' && fav.dataUrl) {
+            const checked = item.useFavicon ? 'checked' : '';
             return `
-              <div class="pt-1">
-                <label class="inline-flex items-center gap-2 cursor-pointer select-none group">
-                  <input
-                    type="checkbox"
-                    data-role="favicon-checkbox"
-                    ${item.useFavicon ? 'checked' : ''}
-                    class="w-3.5 h-3.5 rounded border-slate-600 bg-slate-950 text-sky-500 focus:ring-sky-500/30 cursor-pointer"
-                  />
-                  <img src="${fav.dataUrl}" alt="" class="w-4 h-4 object-contain rounded-sm bg-white/90 p-0.5 shrink-0" />
-                  <span class="text-xs font-medium text-slate-300 group-hover:text-white">Use website favicon</span>
-                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400">32x32 PNG</span>
-                </label>
-              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs text-slate-200 hover:text-white">
+                <input
+                  type="checkbox"
+                  data-action="toggle-favicon"
+                  ${checked}
+                  class="w-3.5 h-3.5 rounded border-slate-600 bg-slate-900 text-sky-500 focus:ring-sky-500/30 cursor-pointer"
+                />
+                <img src="${fav.dataUrl}" alt="Site favicon" class="w-4 h-4 rounded-sm object-contain bg-slate-950 border border-slate-700" />
+                <span>Use website favicon</span>
+              </label>
             `;
           }
 
-          return `
-            <div class="pt-1 text-xs text-slate-500">
-              Favicon unavailable
-            </div>
-          `;
+          return `<span class="text-xs text-slate-500">Favicon unavailable</span>`;
+        }
+
+        function patchItemRowInPlace(item) {
+          const card = dom.itemsContainer.querySelector(`[data-item-id="${item.id}"]`);
+          if (!card) return;
+
+          const badgeEl = card.querySelector('[data-slot="item-badge"]');
+          if (badgeEl) {
+            badgeEl.innerHTML = renderIconVisualHtml(item, 'w-4 h-4');
+          }
+
+          const faviconEl = card.querySelector('[data-slot="favicon-status"]');
+          if (faviconEl) {
+            faviconEl.innerHTML = renderFaviconSlotHtml(item);
+          }
+
+          const customSfWrap = card.querySelector('[data-slot="item-custom-sf-wrap"]');
+          if (customSfWrap) {
+            customSfWrap.classList.toggle('hidden', item.mode !== 'custom-sf');
+          }
+
+          const pngStatusWrap = card.querySelector('[data-slot="item-png-status"]');
+          if (pngStatusWrap) {
+            const showPng = item.mode === 'png' && Boolean(item.pngDataUrl);
+            pngStatusWrap.classList.toggle('hidden', !showPng);
+            const thumb = pngStatusWrap.querySelector('img');
+            if (thumb && showPng) thumb.src = item.pngDataUrl;
+          }
+
+          const sfSelect = card.querySelector('[data-action="select-sf"]');
+          if (sfSelect) {
+            sfSelect.value = item.mode === 'custom-sf' ? '__custom__' : item.sf;
+          }
         }
 
         function renderTraySection(state) {
-          const container = Utils.$('#trayIconSelectorContainer');
-          container.innerHTML = renderUnifiedIconSelector(state.tray, 'data-icon-scope="tray"');
+          const { tray } = state;
+          dom.trayIconBadge.innerHTML = renderIconVisualHtml(tray, 'w-5 h-5');
+
+          dom.traySfSelect.innerHTML = buildSfSelectOptionsHtml(tray.sf, tray.mode === 'custom-sf');
+          dom.trayCustomSfWrap.classList.toggle('hidden', tray.mode !== 'custom-sf');
+          if (document.activeElement !== dom.trayCustomSfInput) {
+            dom.trayCustomSfInput.value = tray.customSf || '';
+          }
+
+          const hasPng = tray.mode === 'png' && Boolean(tray.pngDataUrl);
+          dom.trayPngStatus.classList.toggle('hidden', !hasPng);
+          if (hasPng) {
+            dom.trayPngThumb.src = tray.pngDataUrl;
+          }
         }
 
         function renderItemsList(state) {
-          const container = Utils.$('#itemsListContainer');
-          const badge = Utils.$('#itemCountBadge');
-          badge.textContent = `${state.items.length} ${state.items.length === 1 ? 'link' : 'links'}`;
-
-          container.innerHTML = state.items.map((item, idx) => `
-            <article data-item-id="${item.id}" class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3 transition hover:border-slate-700">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Link #${idx + 1}</span>
-                <div class="flex items-center gap-1">
-                  <button type="button" data-action="move-up" data-index="${idx}" ${idx === 0 ? 'disabled' : ''}
-                    class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none transition" title="Move Up">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
-                  </button>
-                  <button type="button" data-action="move-down" data-index="${idx}" ${idx === state.items.length - 1 ? 'disabled' : ''}
-                    class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none transition" title="Move Down">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                  </button>
-                  <button type="button" data-action="delete" data-index="${idx}"
-                    class="p-1.5 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition" title="Delete Link">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                  </button>
-                </div>
+          if (state.items.length === 0) {
+            dom.itemsContainer.innerHTML = `
+              <div class="rounded-xl border border-dashed border-slate-800 p-6 text-center text-xs text-slate-500">
+                No links yet. Click <strong class="text-slate-300">Add Link</strong> to create your first menu item.
               </div>
+            `;
+            return;
+          }
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                  <label class="block text-[11px] font-medium text-slate-400 mb-1">Name</label>
-                  <input
-                    type="text"
-                    data-field="title"
-                    value="${Utils.escapeHtml(item.title)}"
-                    placeholder="GitHub"
-                    class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"
-                  />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-medium text-slate-400 mb-1">URL</label>
-                  <input
-                    type="url"
-                    data-field="url"
-                    value="${Utils.escapeHtml(item.url)}"
-                    placeholder="https://..."
-                    class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-mono text-white placeholder-slate-500 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"
-                  />
-                </div>
-              </div>
+          dom.itemsContainer.innerHTML = state.items
+            .map((item, idx) => {
+              const showPng = item.mode === 'png' && Boolean(item.pngDataUrl);
+              return `
+                <article
+                  data-item-id="${item.id}"
+                  class="rounded-xl border border-slate-800 bg-slate-950/90 p-3.5 sm:p-4 space-y-3 transition hover:border-slate-700"
+                >
+                  <!-- Row Header: Badge, Index & Reorder/Delete Actions -->
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span
+                        data-slot="item-badge"
+                        class="w-7 h-7 rounded-lg border border-slate-800 bg-slate-900 flex items-center justify-center text-sky-400 shrink-0"
+                      >${renderIconVisualHtml(item, 'w-4 h-4')}</span>
+                      <span class="text-xs font-semibold text-slate-300">Item #${idx + 1}</span>
+                    </div>
 
-              <div class="pt-0.5">
-                <label class="block text-[11px] font-medium text-slate-400 mb-1.5">Icon (16x16 pt)</label>
-                <div data-slot="item-icon-selector">
-                  ${renderUnifiedIconSelector(item, `data-icon-scope="item" data-item-id="${item.id}"`)}
-                </div>
-                <div data-slot="item-favicon-status">
-                  ${renderFaviconSectionHtml(item)}
-                </div>
-              </div>
-            </article>
-          `).join('');
+                    <div class="flex items-center gap-1">
+                      <button
+                        type="button"
+                        data-action="move-up"
+                        ${idx === 0 ? 'disabled' : ''}
+                        class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer"
+                        title="Move up"
+                      >
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <polyline points="18 15 12 9 6 15" />
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        data-action="move-down"
+                        ${idx === state.items.length - 1 ? 'disabled' : ''}
+                        class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer"
+                        title="Move down"
+                      >
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        data-action="remove"
+                        class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer"
+                        title="Remove link"
+                      >
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <polyline points="3 6 5 6 21 6" />
+                          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                          <path d="M10 11v6M14 11v6" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Name & URL Inputs -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                      <label class="block text-[11px] font-medium text-slate-400 mb-1">Name</label>
+                      <input
+                        type="text"
+                        data-field="title"
+                        value="${Utils.escapeHtml(item.title)}"
+                        placeholder="GitHub"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-medium text-slate-400 mb-1">URL</label>
+                      <input
+                        type="text"
+                        data-field="url"
+                        value="${Utils.escapeHtml(item.url)}"
+                        placeholder="google.com or https://..."
+                        class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-mono text-white placeholder-slate-500 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Unified Icon Picker: SF Symbol Dropdown + Upload PNG -->
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    <select
+                      data-action="select-sf"
+                      class="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"
+                    >
+                      ${buildSfSelectOptionsHtml(item.sf, item.mode === 'custom-sf')}
+                    </select>
+
+                    <input type="file" data-action="file-png" accept="image/*" class="hidden" />
+                    <button
+                      type="button"
+                      data-action="trigger-png"
+                      class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-800 px-3 py-2 text-xs font-medium text-slate-200 transition shrink-0 cursor-pointer"
+                    >
+                      <svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="3" />
+                        <circle cx="8.5" cy="8.5" r="1.5" />
+                        <path d="M21 15l-5-5L5 21" />
+                      </svg>
+                      Upload PNG
+                    </button>
+                  </div>
+
+                  <!-- Custom SF Symbol Input -->
+                  <div data-slot="item-custom-sf-wrap" class="${item.mode === 'custom-sf' ? '' : 'hidden'}">
+                    <input
+                      type="text"
+                      data-field="customSf"
+                      value="${Utils.escapeHtml(item.customSf)}"
+                      placeholder="Enter exact SF Symbol name (e.g. doc.text.fill)"
+                      class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-mono text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"
+                    />
+                  </div>
+
+                  <!-- Uploaded Custom PNG Status -->
+                  <div
+                    data-slot="item-png-status"
+                    class="${showPng ? '' : 'hidden'} flex items-center justify-between rounded-xl border border-sky-500/30 bg-sky-500/10 px-3 py-1.5 text-xs text-sky-200"
+                  >
+                    <span class="flex items-center gap-2">
+                      <img src="${showPng ? item.pngDataUrl : ''}" alt="Uploaded icon" class="w-4 h-4 rounded object-contain bg-slate-950" />
+                      <span>Custom 32x32 Base64 PNG active</span>
+                    </span>
+                    <button type="button" data-action="clear-png" class="text-sky-300 hover:text-white underline text-[11px] cursor-pointer">
+                      Use SF Symbol
+                    </button>
+                  </div>
+
+                  <!-- Auto-Fetched Website Favicon Status & Checkbox -->
+                  <div data-slot="favicon-status" class="pt-1 border-t border-slate-800/70 flex items-center justify-between">
+                    ${renderFaviconSlotHtml(item)}
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
         }
 
-        /**
-         * Update only the icon slot & favicon status inside an existing card
-         * so typing in Name or URL inputs never interrupts focus or selection.
-         */
-        function patchItemCardSlots(item) {
-          const card = Utils.$(`[data-item-id="${item.id}"]`);
-          if (!card) return;
-          const iconSlot = Utils.$('[data-slot="item-icon-selector"]', card);
-          const favSlot = Utils.$('[data-slot="item-favicon-status"]', card);
-          if (iconSlot) {
-            iconSlot.innerHTML = renderUnifiedIconSelector(item, `data-icon-scope="item" data-item-id="${item.id}"`);
-          }
-          if (favSlot) {
-            favSlot.innerHTML = renderFaviconSectionHtml(item);
-          }
-        }
-
-        function renderPreviewAndOutputs(state) {
+        function renderPreviewAndOutput(state) {
           const safeAppName = Utils.sanitizeAppName(state.appName);
 
-          // Sync App Name input if external import occurred
-          const appNameInput = Utils.$('#appNameInput');
-          if (document.activeElement !== appNameInput && appNameInput.value !== state.appName) {
-            appNameInput.value = state.appName;
-          }
+          // Update filenames & instructions
+          dom.appFileHint.textContent = `${safeAppName}.applescript`;
+          dom.downloadBtnName.textContent = `${safeAppName}.applescript`;
+          dom.guideScriptName.textContent = `${safeAppName}.applescript`;
+          dom.guideAppBundleName.textContent = `${safeAppName}.app`;
+          dom.previewQuitName.textContent = safeAppName;
 
-          // Menu bar preview top bar
-          Utils.$('#previewMenuBarAppName').textContent = safeAppName;
-
-          const previewTrayBtn = Utils.$('#previewTrayButton');
-          previewTrayBtn.setAttribute('aria-expanded', String(state.previewOpen));
-          if (state.tray.mode === 'png' && state.tray.pngDataUrl) {
-            previewTrayBtn.innerHTML = `<img src="${state.tray.pngDataUrl}" alt="Tray icon" class="w-4 h-4 object-contain" />`;
-          } else {
-            const sym = state.tray.mode === 'custom-sf'
-              ? (state.tray.customSf.trim() || 'globe')
-              : state.tray.sf;
-            previewTrayBtn.innerHTML = Utils.getSymbolGlyph(sym);
-          }
-
-          const dropdownPanel = Utils.$('#previewDropdownPanel');
-          if (state.previewOpen) {
-            dropdownPanel.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
-            dropdownPanel.classList.add('opacity-100', 'scale-100');
-          } else {
-            dropdownPanel.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
-            dropdownPanel.classList.remove('opacity-100', 'scale-100');
-          }
-
-          const dropdownItems = Utils.$('#previewDropdownItems');
-          if (state.items.length === 0) {
-            dropdownItems.innerHTML = `<div class="px-2.5 py-2 text-xs text-slate-400">No links configured</div>`;
-          } else {
-            dropdownItems.innerHTML = state.items.map((item) => {
-              let iconHtml = '';
-              if (item.useFavicon && item.favicon?.dataUrl) {
-                iconHtml = `<img src="${item.favicon.dataUrl}" alt="" class="w-4 h-4 object-contain shrink-0" />`;
-              } else if (item.mode === 'png' && item.pngDataUrl) {
-                iconHtml = `<img src="${item.pngDataUrl}" alt="" class="w-4 h-4 object-contain shrink-0" />`;
-              } else {
-                const sym = item.mode === 'custom-sf'
-                  ? (item.customSf.trim() || 'globe')
-                  : item.sf;
-                iconHtml = `<span class="w-4 h-4 flex items-center justify-center text-slate-600 group-hover:text-white shrink-0">${Utils.getSymbolGlyph(sym)}</span>`;
-              }
-
-              const title = Utils.escapeHtml(item.title.trim() || 'Untitled Link');
-              const url = Utils.escapeHtml(item.url.trim() || 'https://example.com');
-
-              return `
-                <button
-                  type="button"
-                  data-preview-url="${url}"
-                  class="w-full text-left flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-blue-600 hover:text-white group transition text-xs font-medium text-slate-800"
-                  title="Test opening ${url}"
-                >
-                  ${iconHtml}
-                  <span class="truncate">${title}</span>
-                </button>
-              `;
-            }).join('');
-          }
-
-          // Generated AppleScript code block
-          Utils.$('#generatedCodeOutput').textContent = AppleScriptCodec.generate(state);
-
-          // Dynamic labels & Terminal setup commands
-          Utils.$('#downloadScriptBtnLabel').textContent = `Download ${safeAppName}.applescript`;
-          Utils.$('#guideFileName1').textContent = `${safeAppName}.applescript`;
-          Utils.$('#guideFileName2').textContent = `${safeAppName}.applescript`;
-          Utils.$('#guideAppPath1').textContent = `/Applications/${safeAppName}.app`;
-          Utils.$('#guideAppPath2').textContent = `/Applications/${safeAppName}.app`;
-          Utils.$('#terminalCommandsOutput').textContent = [
+          dom.terminalCommandsCode.textContent = [
             `/usr/libexec/PlistBuddy -c "Add :LSUIElement bool true" /Applications/${safeAppName}.app/Contents/Info.plist`,
             `xattr -cr /Applications/${safeAppName}.app`,
             `codesign --force --deep --sign - /Applications/${safeAppName}.app`,
             `open /Applications/${safeAppName}.app`
           ].join('\n');
+
+          // Update interactive tray button
+          dom.previewTrayBtn.innerHTML = renderIconVisualHtml(state.tray, 'w-4 h-4');
+          dom.previewDropdown.classList.toggle('hidden', !dropdownOpen);
+
+          // Render dropdown rows
+          if (state.items.length === 0) {
+            dom.previewMenuList.innerHTML = `
+              <div class="px-2.5 py-2 text-xs text-slate-400 italic">No links configured</div>
+            `;
+          } else {
+            dom.previewMenuList.innerHTML = state.items
+              .map((item) => {
+                const title = Utils.escapeHtml(item.title.trim() || 'Untitled Link');
+                const normalizedUrl = Utils.normalizeUrl(item.url) || 'https://example.com';
+                const safeUrl = Utils.escapeHtml(normalizedUrl);
+                const iconHtml = renderIconVisualHtml(item, 'w-3.5 h-3.5');
+
+                return `
+                  <button
+                    type="button"
+                    data-preview-url="${safeUrl}"
+                    class="w-full text-left flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-blue-600 hover:text-white transition text-xs font-medium text-slate-800 cursor-pointer"
+                    title="Open ${safeUrl}"
+                  >
+                    ${iconHtml}
+                    <span class="truncate">${title}</span>
+                  </button>
+                `;
+              })
+              .join('');
+          }
+
+          // Render AppleScript source
+          dom.scriptOutputCode.textContent = AppleScriptCodec.generate(state);
         }
 
-        async function syncItemFavicon(itemId) {
+        async function syncItemFavicon(itemId, forceFetch = false) {
           const item = Store.getState().items.find((it) => it.id === itemId);
           if (!item) return;
 
-          const hostname = Utils.extractPublicHostname(item.url);
-          if (!hostname) {
-            const updated = Store.updateItem(itemId, {
-              useFavicon: false,
-              favicon: { status: 'unavailable', dataUrl: null, hostname: '' }
-            });
-            if (updated) patchItemCardSlots(updated);
+          const domain = Utils.getPublicHostnameForFavicon(item.url);
+          if (!domain) {
+            const updated = Store.updateItem(
+              itemId,
+              {
+                useFavicon: false,
+                favicon: { status: 'unavailable', dataUrl: null, domain: '' }
+              },
+              'favicon-update'
+            );
+            if (updated) patchItemRowInPlace(updated);
             return;
           }
 
-          // Skip if already resolved for this exact domain
           if (
-            item.favicon?.hostname === hostname &&
+            !forceFetch &&
+            item.favicon?.domain === domain &&
             (item.favicon.status === 'available' || item.favicon.status === 'unavailable')
           ) {
             return;
           }
 
-          const loadingItem = Store.updateItem(itemId, {
-            favicon: { status: 'loading', dataUrl: null, hostname }
-          });
-          if (loadingItem) patchItemCardSlots(loadingItem);
+          const loadingItem = Store.updateItem(
+            itemId,
+            {
+              favicon: { status: 'loading', dataUrl: null, domain }
+            },
+            'favicon-update'
+          );
+          if (loadingItem) patchItemRowInPlace(loadingItem);
 
-          const result = await FaviconService.resolveDomain(hostname);
+          const result = await FaviconService.fetchForDomain(domain);
 
-          // Re-check latest item state in case URL changed while request was in flight
+          // Confirm URL still resolves to the same domain after async fetch
           const latest = Store.getState().items.find((it) => it.id === itemId);
-          if (!latest || Utils.extractPublicHostname(latest.url) !== hostname) {
+          const latestDomain = latest ? Utils.getPublicHostnameForFavicon(latest.url) : null;
+          if (!latest || latestDomain !== domain) {
             return;
           }
 
-          const resolvedItem = Store.updateItem(itemId, {
-            useFavicon: result.available ? latest.useFavicon : false,
-            favicon: {
-              status: result.available ? 'available' : 'unavailable',
-              dataUrl: result.dataUrl,
-              hostname
-            }
-          });
-          if (resolvedItem) patchItemCardSlots(resolvedItem);
+          const resolvedItem = Store.updateItem(
+            itemId,
+            {
+              useFavicon: result.available ? latest.useFavicon : false,
+              favicon: {
+                status: result.available ? 'available' : 'unavailable',
+                dataUrl: result.dataUrl,
+                domain
+              }
+            },
+            'favicon-update'
+          );
+          if (resolvedItem) patchItemRowInPlace(resolvedItem);
         }
 
         function scheduleFaviconSync(itemId) {
-          if (!debouncedFetchers.has(itemId)) {
-            debouncedFetchers.set(
+          if (!itemDebouncers.has(itemId)) {
+            itemDebouncers.set(
               itemId,
-              Utils.debounce(() => syncItemFavicon(itemId), CONFIG.FAVICON_DEBOUNCE_MS)
+              Utils.debounce((id) => syncItemFavicon(id, false), CONFIG.DEBOUNCE_MS)
             );
           }
-          debouncedFetchers.get(itemId)();
+          itemDebouncers.get(itemId)(itemId);
         }
 
-        async function handleImportScriptFile(file) {
+        function syncAllItemFavicons() {
+          Store.getState().items.forEach((item) => {
+            syncItemFavicon(item.id, false);
+          });
+        }
+
+        async function handleScriptFileImport(file) {
           if (!file) return;
           try {
-            const content = await Utils.readFileAsText(file);
-            const parsed = AppleScriptCodec.parse(content);
-            Store.importParsedState(parsed);
-            showToast(`Imported "${parsed.appName}" with ${parsed.items.length} link(s).`);
-
-            // Fetch favicons in background for imported links that don't already have one
-            Store.getState().items.forEach((item) => {
-              if (!item.useFavicon) {
-                syncItemFavicon(item.id);
-              }
-            });
+            const content = await file.text();
+            const parsedState = AppleScriptCodec.parse(content);
+            Store.replaceAll(parsedState);
+            syncAllItemFavicons();
+            showToast(`Imported ${parsedState.items.length} link(s) from ${file.name}`);
           } catch (err) {
-            showToast(err.message || 'Could not parse the uploaded AppleScript file.', true);
+            showToast(err.message || 'Could not parse AppleScript file', true);
           }
         }
 
         function bindEvents() {
-          // App Name input
-          Utils.$('#appNameInput').addEventListener('input', (e) => {
+          // App Name
+          dom.appNameInput.addEventListener('input', (e) => {
             Store.setAppName(e.target.value);
           });
 
-          // Tray Icon Selector delegated events
-          const trayContainer = Utils.$('#trayIconSelectorContainer');
-          trayContainer.addEventListener('change', async (e) => {
-            if (e.target.matches('[data-role="icon-mode-select"]')) {
-              const val = e.target.value;
-              if (val === 'png') {
-                Store.updateTray({ mode: 'png' });
-              } else if (val === 'custom-sf') {
-                Store.updateTray({ mode: 'custom-sf' });
-              } else {
-                Store.updateTray({ mode: 'sf', sf: val });
-              }
-            } else if (e.target.matches('[data-role="png-file-input"]')) {
-              const file = e.target.files?.[0];
-              if (!file) return;
-              try {
-                const pngDataUrl = await ImageProcessor.processFileUpload(file, CONFIG.ICON_RESIZE_PX);
-                Store.updateTray({ mode: 'png', pngDataUrl });
-                showToast('Tray icon resized to 32x32 Base64 PNG.');
-              } catch (err) {
-                showToast(err.message || 'Failed to process tray image.', true);
-              }
-            }
-          });
-
-          trayContainer.addEventListener('input', (e) => {
-            if (e.target.matches('[data-role="custom-sf-input"]')) {
-              Store.updateTray({ mode: 'custom-sf', customSf: e.target.value });
-            }
-          });
-
-          // Add Link button
-          Utils.$('#addItemBtn').addEventListener('click', () => {
-            const added = Store.addItem();
-            syncItemFavicon(added.id);
-          });
-
-          // Menu Items list delegated events
-          const itemsContainer = Utils.$('#itemsListContainer');
-
-          itemsContainer.addEventListener('input', (e) => {
-            const card = e.target.closest('[data-item-id]');
-            if (!card) return;
-            const itemId = card.dataset.itemId;
-
-            if (e.target.matches('[data-field="title"]')) {
-              Store.updateItem(itemId, { title: e.target.value });
-            } else if (e.target.matches('[data-field="url"]')) {
-              Store.updateItem(itemId, { url: e.target.value });
-              scheduleFaviconSync(itemId);
-            } else if (e.target.matches('[data-role="custom-sf-input"]')) {
-              Store.updateItem(itemId, { mode: 'custom-sf', customSf: e.target.value });
-            }
-          });
-
-          itemsContainer.addEventListener('change', async (e) => {
-            const card = e.target.closest('[data-item-id]');
-            if (!card) return;
-            const itemId = card.dataset.itemId;
-
-            if (e.target.matches('[data-role="icon-mode-select"]')) {
-              const val = e.target.value;
-              let patch;
-              if (val === 'png') {
-                patch = { mode: 'png' };
-              } else if (val === 'custom-sf') {
-                patch = { mode: 'custom-sf' };
-              } else {
-                patch = { mode: 'sf', sf: val };
-              }
-              const updated = Store.updateItem(itemId, patch);
-              if (updated) patchItemCardSlots(updated);
-            } else if (e.target.matches('[data-role="png-file-input"]')) {
-              const file = e.target.files?.[0];
-              if (!file) return;
-              try {
-                const pngDataUrl = await ImageProcessor.processFileUpload(file, CONFIG.ICON_RESIZE_PX);
-                const updated = Store.updateItem(itemId, { mode: 'png', pngDataUrl });
-                if (updated) patchItemCardSlots(updated);
-                showToast('Row icon resized to 32x32 Base64 PNG.');
-              } catch (err) {
-                showToast(err.message || 'Failed to process row image.', true);
-              }
-            } else if (e.target.matches('[data-role="favicon-checkbox"]')) {
-              const updated = Store.updateItem(itemId, { useFavicon: e.target.checked });
-              if (updated) patchItemCardSlots(updated);
-            }
-          });
-
-          itemsContainer.addEventListener('click', (e) => {
-            const btn = e.target.closest('button[data-action]');
-            if (!btn) return;
-            const idx = Number(btn.dataset.index);
-            const action = btn.dataset.action;
-
-            if (action === 'delete') {
-              const card = btn.closest('[data-item-id]');
-              if (card && debouncedFetchers.has(card.dataset.itemId)) {
-                debouncedFetchers.get(card.dataset.itemId).cancel();
-                debouncedFetchers.delete(card.dataset.itemId);
-              }
-              Store.removeItem(card.dataset.itemId);
-            } else if (action === 'move-up') {
-              Store.moveItem(idx, -1);
-            } else if (action === 'move-down') {
-              Store.moveItem(idx, 1);
-            }
-          });
-
-          // Live Preview Tray Toggle & Row Click Test
-          Utils.$('#previewTrayButton').addEventListener('click', () => {
-            Store.togglePreview();
-          });
-
-          Utils.$('#previewDropdownItems').addEventListener('click', (e) => {
-            const rowBtn = e.target.closest('button[data-preview-url]');
-            if (!rowBtn) return;
-            const url = rowBtn.dataset.previewUrl;
-            showToast(`Default macOS browser would open: ${url}`);
-          });
-
-          // Copy & Download Generated AppleScript
-          Utils.$('#copyScriptBtn').addEventListener('click', async () => {
-            const code = AppleScriptCodec.generate(Store.getState());
-            const ok = await Utils.copyToClipboard(code);
-            if (ok) {
-              const label = Utils.$('#copyScriptBtnLabel');
-              label.textContent = 'Copied!';
-              showToast('AppleScript copied to clipboard.');
-              setTimeout(() => {
-                label.textContent = 'Copy Script';
-              }, 1800);
+          // Tray SF Symbol Dropdown
+          dom.traySfSelect.addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (val === '__custom__') {
+              Store.updateTray({ mode: 'custom-sf' });
+              dom.trayCustomSfInput.focus();
             } else {
-              showToast('Could not copy automatically. Select the code and press Cmd+C.', true);
+              Store.updateTray({ mode: 'sf', sf: val });
             }
           });
 
-          Utils.$('#downloadScriptBtn').addEventListener('click', () => {
-            const state = Store.getState();
-            const safeAppName = Utils.sanitizeAppName(state.appName);
-            const filename = `${safeAppName}.applescript`;
-            Utils.downloadTextFile(filename, AppleScriptCodec.generate(state));
-            showToast(`Downloaded ${filename}`);
+          // Tray Custom SF Symbol Input
+          dom.trayCustomSfInput.addEventListener('input', (e) => {
+            Store.updateTray({ mode: 'custom-sf', customSf: e.target.value });
           });
 
-          // Copy Terminal Setup Commands
-          Utils.$('#copyTerminalBtn').addEventListener('click', async () => {
-            const cmds = Utils.$('#terminalCommandsOutput').textContent;
-            const ok = await Utils.copyToClipboard(cmds);
-            if (ok) {
-              showToast('Terminal setup commands copied.');
-            }
-          });
-
-          // Upload / Import .applescript from Header Button, Card Button, or Drag & Drop
-          const handleFileInput = async (e) => {
+          // Tray Upload PNG
+          dom.trayUploadBtn.addEventListener('click', () => dom.trayPngInput.click());
+          dom.trayPngInput.addEventListener('change', async (e) => {
             const file = e.target.files?.[0];
-            await handleImportScriptFile(file);
             e.target.value = '';
-          };
-
-          Utils.$('#headerImportInput').addEventListener('change', handleFileInput);
-          Utils.$('#cardImportInput').addEventListener('change', handleFileInput);
-
-          const dropZone = Utils.$('#scriptDropZone');
-          dropZone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropZone.classList.add('border-sky-500', 'ring-2', 'ring-sky-500/20');
-          });
-          dropZone.addEventListener('dragleave', () => {
-            dropZone.classList.remove('border-sky-500', 'ring-2', 'ring-sky-500/20');
-          });
-          dropZone.addEventListener('drop', async (e) => {
-            e.preventDefault();
-            dropZone.classList.remove('border-sky-500', 'ring-2', 'ring-sky-500/20');
-            const file = e.dataTransfer?.files?.[0];
-            if (file) {
-              await handleImportScriptFile(file);
+            if (!file) return;
+            try {
+              const pngDataUrl = await ImageProcessor.resizeFileToPngDataUrl(file, CONFIG.ICON_RESIZE_PX);
+              Store.updateTray({ mode: 'png', pngDataUrl });
+              showToast('Tray icon resized to 32x32 Base64 PNG');
+            } catch {
+              showToast('Failed to process uploaded image', true);
             }
+          });
+
+          dom.trayClearPngBtn.addEventListener('click', () => {
+            Store.updateTray({ mode: 'sf', pngDataUrl: '' });
+          });
+
+          // Add New Link Row
+          dom.addItemBtn.addEventListener('click', () => {
+            const created = Store.addItem({
+              title: '',
+              url: '',
+              mode: 'sf',
+              sf: 'globe'
+            });
+            syncItemFavicon(created.id, false);
+            const newInput = dom.itemsContainer.querySelector(`[data-item-id="${created.id}"] [data-field="title"]`);
+            if (newInput) newInput.focus();
+          });
+
+          // Delegated Input Events inside Items Container (Never re-renders inputs while typing)
+          dom.itemsContainer.addEventListener('input', (e) => {
+            const card = e.target.closest('[data-item-id]');
+            if (!card) return;
+            const itemId = card.dataset.itemId;
+            const field = e.target.dataset.field;
+
+            if (field === 'title') {
+              Store.updateItem(itemId, { title: e.target.value }, 'item-text');
+            } else if (field === 'url') {
+              Store.updateItem(itemId, { url: e.target.value }, 'item-text');
+              scheduleFaviconSync(itemId);
+            } else if (field === 'customSf') {
+              const updated = Store.updateItem(
+                itemId,
+                { mode: 'custom-sf', customSf: e.target.value, useFavicon: false },
+                'item-icon'
+              );
+              if (updated) patchItemRowInPlace(updated);
+            }
+          });
+
+          // Delegated Change Events inside Items Container
+          dom.itemsContainer.addEventListener('change', async (e) => {
+            const card = e.target.closest('[data-item-id]');
+            if (!card) return;
+            const itemId = card.dataset.itemId;
+            const action = e.target.dataset.action;
+
+            if (action === 'select-sf') {
+              const val = e.target.value;
+              if (val === '__custom__') {
+                const updated = Store.updateItem(
+                  itemId,
+                  { mode: 'custom-sf', useFavicon: false },
+                  'item-icon'
+                );
+                if (updated) {
+                  patchItemRowInPlace(updated);
+                  const customInput = card.querySelector('[data-field="customSf"]');
+                  if (customInput) customInput.focus();
+                }
+              } else {
+                const updated = Store.updateItem(
+                  itemId,
+                  { mode: 'sf', sf: val, useFavicon: false },
+                  'item-icon'
+                );
+                if (updated) patchItemRowInPlace(updated);
+              }
+            } else if (action === 'toggle-favicon') {
+              const updated = Store.updateItem(
+                itemId,
+                { useFavicon: e.target.checked },
+                'item-icon'
+              );
+              if (updated) patchItemRowInPlace(updated);
+            } else if (action === 'file-png') {
+              const file = e.target.files?.[0];
+              e.target.value = '';
+              if (!file) return;
+              try {
+                const pngDataUrl = await ImageProcessor.resizeFileToPngDataUrl(file, CONFIG.ICON_RESIZE_PX);
+                const updated = Store.updateItem(
+                  itemId,
+                  { mode: 'png', pngDataUrl, useFavicon: false },
+                  'item-icon'
+                );
+                if (updated) patchItemRowInPlace(updated);
+                showToast('Row icon resized to 32x32 Base64 PNG');
+              } catch {
+                showToast('Failed to process uploaded image', true);
+              }
+            }
+          });
+
+          // Delegated Click Events inside Items Container
+          dom.itemsContainer.addEventListener('click', (e) => {
+            const actionBtn = e.target.closest('[data-action]');
+            if (!actionBtn) return;
+            const card = actionBtn.closest('[data-item-id]');
+            if (!card) return;
+            const itemId = card.dataset.itemId;
+            const action = actionBtn.dataset.action;
+
+            if (action === 'move-up') {
+              Store.moveItem(itemId, -1);
+            } else if (action === 'move-down') {
+              Store.moveItem(itemId, 1);
+            } else if (action === 'remove') {
+              itemDebouncers.delete(itemId);
+              Store.removeItem(itemId);
+            } else if (action === 'trigger-png') {
+              const fileInput = card.querySelector('[data-action="file-png"]');
+              if (fileInput) fileInput.click();
+            } else if (action === 'clear-png') {
+              const updated = Store.updateItem(
+                itemId,
+                { mode: 'sf', pngDataUrl: '' },
+                'item-icon'
+              );
+              if (updated) patchItemRowInPlace(updated);
+            }
+          });
+
+          // Interactive Preview Tray & Dropdown
+          dom.previewTrayBtn.addEventListener('click', () => {
+            dropdownOpen = !dropdownOpen;
+            dom.previewDropdown.classList.toggle('hidden', !dropdownOpen);
+          });
+
+          dom.previewMenuList.addEventListener('click', (e) => {
+            const rowBtn = e.target.closest('[data-preview-url]');
+            if (!rowBtn) return;
+            const targetUrl = rowBtn.dataset.previewUrl;
+            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+          });
+
+          dom.previewQuitBtn.addEventListener('click', () => {
+            dropdownOpen = false;
+            dom.previewDropdown.classList.add('hidden');
+            showToast('Simulated Quit menu bar app');
+          });
+
+          // Copy & Download AppleScript
+          dom.copyScriptBtn.addEventListener('click', async () => {
+            const code = AppleScriptCodec.generate(Store.getState());
+            try {
+              await navigator.clipboard.writeText(code);
+              showToast('AppleScript copied to clipboard');
+            } catch {
+              const area = document.createElement('textarea');
+              area.value = code;
+              document.body.appendChild(area);
+              area.select();
+              document.execCommand('copy');
+              document.body.removeChild(area);
+              showToast('AppleScript copied to clipboard');
+            }
+          });
+
+          dom.downloadScriptBtn.addEventListener('click', () => {
+            const state = Store.getState();
+            const safeName = Utils.sanitizeAppName(state.appName);
+            const code = AppleScriptCodec.generate(state);
+            const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${safeName}.applescript`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`Downloaded ${safeName}.applescript`);
+          });
+
+          // Copy Terminal Commands
+          dom.copyTerminalBtn.addEventListener('click', async () => {
+            const text = dom.terminalCommandsCode.textContent;
+            try {
+              await navigator.clipboard.writeText(text);
+              showToast('Terminal commands copied');
+            } catch {
+              const area = document.createElement('textarea');
+              area.value = text;
+              document.body.appendChild(area);
+              area.select();
+              document.execCommand('copy');
+              document.body.removeChild(area);
+              showToast('Terminal commands copied');
+            }
+          });
+
+          // Import & Reset
+          dom.importScriptBtn.addEventListener('click', () => dom.importScriptInput.click());
+          dom.importScriptInput.addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            e.target.value = '';
+            await handleScriptFileImport(file);
+          });
+
+          dom.scriptDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dom.scriptDropZone.classList.add('border-sky-500', 'bg-slate-900');
+          });
+
+          dom.scriptDropZone.addEventListener('dragleave', () => {
+            dom.scriptDropZone.classList.remove('border-sky-500', 'bg-slate-900');
+          });
+
+          dom.scriptDropZone.addEventListener('drop', async (e) => {
+            e.preventDefault();
+            dom.scriptDropZone.classList.remove('border-sky-500', 'bg-slate-900');
+            const file = e.dataTransfer?.files?.[0];
+            await handleScriptFileImport(file);
+          });
+
+          dom.resetDefaultsBtn.addEventListener('click', () => {
+            itemDebouncers.clear();
+            Store.reset();
+            syncAllItemFavicons();
+            showToast('Reset to default starter links');
           });
         }
 
         function init() {
-          Store.subscribe((state, scope) => {
-            if (scope === 'all') {
-              renderTraySection(state);
-              renderItemsList(state);
-            }
-            renderPreviewAndOutputs(state);
-          });
-
+          cacheDom();
           bindEvents();
 
+          Store.subscribe((state, reason) => {
+            if (reason === 'full-reset') {
+              dom.appNameInput.value = state.appName;
+              renderTraySection(state);
+              renderItemsList(state);
+            } else if (reason === 'tray') {
+              renderTraySection(state);
+            } else if (reason === 'items-list') {
+              renderItemsList(state);
+            }
+            renderPreviewAndOutput(state);
+          });
+
+          // Initial full render & starter favicon fetch
           const initialState = Store.getState();
           renderTraySection(initialState);
           renderItemsList(initialState);
-          renderPreviewAndOutputs(initialState);
-
-          // Pre-fetch favicons for initial starter URLs
-          initialState.items.forEach((item) => syncItemFavicon(item.id));
+          renderPreviewAndOutput(initialState);
+          syncAllItemFavicons();
         }
 
         return { init };
       })();
 
-      window.addEventListener('DOMContentLoaded', () => UIController.init());
+      document.addEventListener('DOMContentLoaded', () => {
+        UIController.init();
+      });
     })();
   </script>
 </body>
