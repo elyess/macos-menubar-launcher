@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>macOS Menu Bar Link Launcher - Custom AppleScript Tray App</title>
-  <meta name="description" content="Build a custom macOS menu bar link launcher in AppleScript. Pick SF Symbols, auto-fetch website favicons, or upload PNG icons, then export a standalone script." />
-  <meta name="keywords" content="macOS menu bar app, AppleScript launcher, NSStatusBar, SF Symbols, macOS tray icon, menu bar links, AppleScript generator" />
+  <meta name="description" content="Create a custom macOS menu bar dropdown app in AppleScript that opens your favorite URLs. Pick SF Symbols, auto-fetch favicons, or upload PNG icons." />
+  <meta name="keywords" content="macos menu bar app, applescript menu bar, macos status bar launcher, sf symbols menu bar, custom tray icon macos, nsstatusbar applescript" />
   <meta name="theme-color" content="#0f172a" />
   <link rel="canonical" href="https://elyess.github.io/macos-menubar-launcher/" />
 
@@ -13,11 +13,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="macos-menubar-launcher" />
   <meta property="og:title" content="macOS Menu Bar Link Launcher - Custom AppleScript Tray App" />
-  <meta property="og:description" content="Build a custom macOS menu bar link launcher in AppleScript. Pick SF Symbols, auto-fetch website favicons, or upload PNG icons, then export a standalone script." />
+  <meta property="og:description" content="Create a custom macOS menu bar dropdown app in AppleScript that opens your favorite URLs. Pick SF Symbols, auto-fetch favicons, or upload PNG icons." />
   <meta property="og:url" content="https://elyess.github.io/macos-menubar-launcher/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="macOS Menu Bar Link Launcher - Custom AppleScript Tray App" />
-  <meta name="twitter:description" content="Build a custom macOS menu bar link launcher in AppleScript. Pick SF Symbols, auto-fetch website favicons, or upload PNG icons, then export a standalone script." />
+  <meta name="twitter:description" content="Create a custom macOS menu bar dropdown app in AppleScript that opens your favorite URLs. Pick SF Symbols, auto-fetch favicons, or upload PNG icons." />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -26,7 +26,7 @@
     "@type": "WebApplication",
     "name": "macOS Menu Bar Link Launcher",
     "url": "https://elyess.github.io/macos-menubar-launcher/",
-    "description": "Build a custom macOS menu bar link launcher in AppleScript. Pick SF Symbols, auto-fetch website favicons, or upload PNG icons, then export a standalone script.",
+    "description": "Create a custom macOS menu bar dropdown app in AppleScript that opens your favorite URLs. Pick SF Symbols, auto-fetch favicons, or upload PNG icons.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "macOS",
     "offers": {
@@ -255,7 +255,7 @@
                   title="Toggle menu bar dropdown"
                 ></button>
                 <span class="text-slate-400 hidden sm:inline">Wi-Fi</span>
-                <span id="previewClock" class="text-slate-200 font-medium">Thu 3:38 PM</span>
+                <span id="previewClock" class="text-slate-200 font-medium">Thu 3:51 PM</span>
               </div>
 
               <!-- Dropdown Menu Popover -->
@@ -320,19 +320,18 @@
         <!-- Setup, Signing & Auto-Start Instructions -->
         <section class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6 shadow-xl space-y-4">
           <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300">
-            5. Export, Sign &amp; Launch at Login
+            5. Build, Sign &amp; Launch at Login
           </h2>
 
-          <ol class="space-y-3 text-xs text-slate-300 list-decimal list-inside leading-relaxed">
-            <li>
-              Open <strong class="text-white" id="guideScriptName">QuickLinks.applescript</strong> in macOS <strong class="text-white">Script Editor</strong>.
-            </li>
-            <li>
-              Select <strong class="text-white">File &gt; Export...</strong>, set <strong class="text-white">File Format</strong> to <strong class="text-white">Application</strong>, check <strong class="text-white">Stay open after run handler</strong>, and save to <span class="font-mono text-sky-300">/Applications</span>.
-            </li>
-            <li>
-              Run these commands in <strong class="text-white">Terminal</strong> to hide the Dock icon and sign the bundle:
-              <div class="mt-2 relative">
+          <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+            <div>
+              <p class="font-medium text-white mb-1.5">
+                Option A: Build &amp; Sign in Terminal (Recommended)
+              </p>
+              <p class="text-slate-400 mb-2">
+                Compiles <strong class="text-slate-200" id="guideScriptName">QuickLinks.applescript</strong> into a stay-open <strong class="text-slate-200" id="guideAppBundleName">QuickLinks.app</strong>, hides its Dock icon, and signs it:
+              </p>
+              <div class="relative">
                 <pre class="rounded-xl border border-slate-800 bg-slate-950 p-3 pr-16 text-[11px] font-mono text-sky-300 overflow-x-auto"><code id="terminalCommandsCode"></code></pre>
                 <button
                   type="button"
@@ -342,11 +341,26 @@
                   Copy
                 </button>
               </div>
-            </li>
-            <li>
-              To start automatically when you log in, open <strong class="text-white">System Settings &gt; General &gt; Login Items &amp; Extensions</strong> and add <strong class="text-white" id="guideAppBundleName">QuickLinks.app</strong> under <strong class="text-white">Open at Login</strong>.
-            </li>
-          </ol>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800/80">
+              <p class="font-medium text-white mb-1">
+                Option B: Export via Script Editor
+              </p>
+              <p class="text-slate-400">
+                Open <span class="font-mono text-slate-300" id="guideScriptNameAlt">QuickLinks.applescript</span> in <strong class="text-slate-200">Script Editor</strong> and press <strong class="text-slate-200">Cmd + K</strong> (Compile) first so the checkboxes unlock. Then go to <strong class="text-slate-200">File &gt; Export...</strong>, pick <strong class="text-slate-200">File Format: Application</strong>, check <strong class="text-slate-200">Stay open after run handler</strong>, and save to <span class="font-mono text-sky-300">/Applications</span>.
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800/80">
+              <p class="font-medium text-white mb-1">
+                Auto-Start at Login
+              </p>
+              <p class="text-slate-400">
+                Open <strong class="text-slate-200">System Settings &gt; General &gt; Login Items &amp; Extensions</strong> and add <strong class="text-slate-200" id="guideLoginBundleName">QuickLinks.app</strong> under <strong class="text-slate-200">Open at Login</strong>.
+              </p>
+            </div>
+          </div>
         </section>
       </div>
     </div>
@@ -362,13 +376,12 @@
       const CONFIG = Object.freeze({
         DEFAULT_APP_NAME: 'QuickLinks',
         ICON_RESIZE_PX: 32,
+        CANVAS_PADDING_PX: 2,
         MIN_FAVICON_PX: 12,
         FAVICON_TIMEOUT_MS: 5000,
         DEBOUNCE_MS: 450,
         ANCHOR_CONFIG_START: '-- [MENUBAR_LAUNCHER_CONFIG_START]',
         ANCHOR_CONFIG_END: '-- [MENUBAR_LAUNCHER_CONFIG_END]',
-        ANCHOR_ITEMS_START: '-- [ITEMS_START]',
-        ANCHOR_ITEMS_END: '-- [ITEMS_END]',
         SF_SYMBOLS: [
           { value: 'globe', label: 'globe (Globe)' },
           { value: 'link.circle.fill', label: 'link.circle.fill (Link Circle)' },
@@ -436,6 +449,12 @@
             .replace(/\r?\n/g, ' ');
         },
 
+        encodeSingleLineJson(obj) {
+          return JSON.stringify(obj)
+            .replace(/\u2028/g, '\\u2028')
+            .replace(/\u2029/g, '\\u2029');
+        },
+
         sanitizeAppName(rawName) {
           const cleaned = String(rawName ?? '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
           return cleaned || CONFIG.DEFAULT_APP_NAME;
@@ -454,7 +473,6 @@
           ) {
             return true;
           }
-          // Private IPv4 ranges: 10.x.x.x, 172.16-31.x.x, 192.168.x.x
           const ipv4Match = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
           if (ipv4Match) {
             const a = Number(ipv4Match[1]);
@@ -479,12 +497,10 @@
           const trimmed = String(rawUrl ?? '').trim();
           if (!trimmed) return '';
 
-          // Keep explicit URI schemes intact (http://, https://, obsidian://, slack://, etc.)
           if (/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(trimmed)) {
             return trimmed;
           }
 
-          // Extract authority before path/query/hash to inspect host
           const authority = trimmed.split(/[/?#]/)[0];
           const bareHost = authority.replace(/:\d+$/, '').toLowerCase();
 
@@ -590,9 +606,10 @@
           ctx.imageSmoothingEnabled = true;
           ctx.imageSmoothingQuality = 'high';
 
-          const scale = Math.min(targetSize / srcWidth, targetSize / srcHeight);
-          const drawWidth = Math.round(srcWidth * scale);
-          const drawHeight = Math.round(srcHeight * scale);
+          const usableSize = Math.max(8, targetSize - CONFIG.CANVAS_PADDING_PX * 2);
+          const scale = Math.min(usableSize / srcWidth, usableSize / srcHeight);
+          const drawWidth = Math.max(1, Math.round(srcWidth * scale));
+          const drawHeight = Math.max(1, Math.round(srcHeight * scale));
           const offsetX = Math.floor((targetSize - drawWidth) / 2);
           const offsetY = Math.floor((targetSize - drawHeight) / 2);
 
@@ -675,7 +692,7 @@
                 CONFIG.ICON_RESIZE_PX,
                 CONFIG.MIN_FAVICON_PX
               );
-              return resized.dataUrl;
+              return { dataUrl: resized.dataUrl, sourceUrl: endpointUrl };
             } finally {
               URL.revokeObjectURL(objectUrl);
             }
@@ -686,7 +703,7 @@
 
         async function fetchForDomain(domain) {
           if (!domain) {
-            return { available: false, dataUrl: null };
+            return { available: false, dataUrl: null, sourceUrl: '' };
           }
 
           if (cache.has(domain)) {
@@ -708,8 +725,8 @@
           const task = (async () => {
             for (const ep of endpoints) {
               try {
-                const dataUrl = await tryFetchEndpoint(ep.url, ep.rejectFallback);
-                const resolved = { available: true, dataUrl };
+                const { dataUrl, sourceUrl } = await tryFetchEndpoint(ep.url, ep.rejectFallback);
+                const resolved = { available: true, dataUrl, sourceUrl };
                 cache.set(domain, resolved);
                 return resolved;
               } catch {
@@ -717,7 +734,7 @@
               }
             }
 
-            const unavailable = { available: false, dataUrl: null };
+            const unavailable = { available: false, dataUrl: null, sourceUrl: '' };
             cache.set(domain, unavailable);
             return unavailable;
           })().finally(() => {
@@ -741,10 +758,10 @@
           if (iconState.useFavicon && iconState.favicon && iconState.favicon.dataUrl) {
             return iconState.favicon.dataUrl;
           }
-          if (iconState.mode === 'png' && iconState.pngDataUrl) {
+          if (iconState.iconMode === 'png' && iconState.pngDataUrl) {
             return iconState.pngDataUrl;
           }
-          if (iconState.mode === 'custom-sf') {
+          if (iconState.iconMode === 'custom-sf') {
             return String(iconState.customSf ?? '').trim() || fallbackSf;
           }
           return iconState.sf || fallbackSf;
@@ -753,45 +770,61 @@
         generate(state) {
           const safeAppName = Utils.sanitizeAppName(state.appName);
           const trayIconSpec = Utils.escapeAppleScript(this.resolveIconSpec(state.tray, 'globe'));
-          const trayMetaJson = JSON.stringify({
-            mode: state.tray.mode,
-            sf: state.tray.sf,
-            customSf: state.tray.customSf
+
+          const metaHeader = Utils.encodeSingleLineJson({
+            appName: safeAppName,
+            tray: {
+              iconMode: state.tray.iconMode,
+              sf: state.tray.sf,
+              customSf: state.tray.customSf
+            }
           });
 
-          const itemBlocks = state.items.map((item, index) => {
+          const itemCommentLines = state.items.map((item) => {
+            const itemSnapshot = {
+              id: item.id,
+              title: item.title,
+              url: item.url,
+              iconMode: item.iconMode,
+              sf: item.sf,
+              customSf: item.customSf,
+              pngDataUrl: item.pngDataUrl || '',
+              faviconDataUrl: item.favicon?.dataUrl || '',
+              faviconUrl: item.favicon?.sourceUrl || '',
+              faviconStatus: item.favicon?.status || 'idle',
+              useFavicon: Boolean(item.useFavicon)
+            };
+            return `-- @item ${Utils.encodeSingleLineJson(itemSnapshot)}`;
+          });
+
+          const recordLines = state.items.map((item, index) => {
             const safeTitle = Utils.escapeAppleScript(item.title.trim() || 'Untitled Link');
             const normalizedUrl = Utils.normalizeUrl(item.url) || 'https://example.com';
             const safeUrl = Utils.escapeAppleScript(normalizedUrl);
             const safeIcon = Utils.escapeAppleScript(this.resolveIconSpec(item, 'globe'));
-            const itemMetaJson = JSON.stringify({
-              mode: item.useFavicon && item.favicon?.dataUrl ? 'favicon' : item.mode,
-              sf: item.sf,
-              customSf: item.customSf
-            });
-            const suffix = index < state.items.length - 1 ? ', ¬' : '}';
-            return `\t-- @item ${itemMetaJson}\n\t{title:"${safeTitle}", url:"${safeUrl}", icon:"${safeIcon}"}${suffix}`;
+            const trailing = index < state.items.length - 1 ? ', ¬' : ' ¬';
+            return `\t{title:"${safeTitle}", url:"${safeUrl}", icon:"${safeIcon}"}${trailing}`;
           });
 
-          const bookmarkListBody =
-            itemBlocks.length > 0
-              ? `property bookmarkList : {¬\n${itemBlocks.join('\n')}`
+          const bookmarkListBlock =
+            recordLines.length > 0
+              ? `property bookmarkList : { ¬\n${recordLines.join('\n')}\n}`
               : 'property bookmarkList : {}';
 
           return [
+            CONFIG.ANCHOR_CONFIG_START,
+            `-- @meta ${metaHeader}`,
+            ...itemCommentLines,
+            CONFIG.ANCHOR_CONFIG_END,
+            '',
             'use AppleScript version "2.4"',
             'use framework "Foundation"',
             'use framework "AppKit"',
             'use scripting additions',
             '',
-            CONFIG.ANCHOR_CONFIG_START,
             `property appTitle : "${Utils.escapeAppleScript(safeAppName)}"`,
-            `-- @trayMeta ${trayMetaJson}`,
             `property menuBarSymbol : "${trayIconSpec}"`,
-            CONFIG.ANCHOR_ITEMS_START,
-            bookmarkListBody,
-            CONFIG.ANCHOR_ITEMS_END,
-            CONFIG.ANCHOR_CONFIG_END,
+            bookmarkListBlock,
             '',
             'property statusItem : missing value',
             '',
@@ -897,10 +930,11 @@
           const knownSfs = new Set(CONFIG.SF_SYMBOLS.map((s) => s.value));
           const isPng = Utils.isBase64ImageSpec(iconSpec);
           const pngDataUrl = isPng ? Utils.normalizeToPngDataUrl(iconSpec) : '';
+          const requestedMode = meta?.iconMode || meta?.mode;
 
           if (isPng) {
             return {
-              mode: 'png',
+              iconMode: 'png',
               sf: meta?.sf && knownSfs.has(meta.sf) ? meta.sf : fallbackSf,
               customSf: meta?.customSf || '',
               pngDataUrl
@@ -908,9 +942,9 @@
           }
 
           const sfName = String(iconSpec || meta?.sf || fallbackSf).trim();
-          if (meta?.mode === 'custom-sf' || !knownSfs.has(sfName)) {
+          if (requestedMode === 'custom-sf' || !knownSfs.has(sfName)) {
             return {
-              mode: 'custom-sf',
+              iconMode: 'custom-sf',
               sf: meta?.sf && knownSfs.has(meta.sf) ? meta.sf : fallbackSf,
               customSf: sfName,
               pngDataUrl: ''
@@ -918,7 +952,7 @@
           }
 
           return {
-            mode: 'sf',
+            iconMode: 'sf',
             sf: sfName,
             customSf: '',
             pngDataUrl: ''
@@ -927,82 +961,124 @@
 
         parse(scriptText) {
           const text = String(scriptText ?? '');
+          const knownSfs = new Set(CONFIG.SF_SYMBOLS.map((s) => s.value));
 
-          // Extract appTitle
-          const titleMatch = text.match(/property\s+appTitle\s*:\s*"((?:\\.|[^"\\])*)"/);
-          const appName = titleMatch
-            ? Utils.sanitizeAppName(this.unescapeAppleScript(titleMatch[1]))
-            : CONFIG.DEFAULT_APP_NAME;
-
-          // Extract trayMeta & menuBarSymbol
-          const trayMetaMatch = text.match(/--\s*@trayMeta\s+(\{[^\r\n]*\})/);
-          let trayMeta = null;
-          if (trayMetaMatch) {
+          // 1. Parse top anchored @meta and @item JSON comments if present
+          let metaObj = null;
+          const metaMatch = text.match(/^--\s*@meta\s+(\{[^\r\n]*\})/m);
+          if (metaMatch) {
             try {
-              trayMeta = JSON.parse(trayMetaMatch[1]);
+              metaObj = JSON.parse(metaMatch[1]);
             } catch {
-              trayMeta = null;
+              metaObj = null;
+            }
+          }
+
+          const anchoredItems = [];
+          const itemLineRegex = /^--\s*@item\s+(\{[^\r\n]*\})/gm;
+          let lineMatch;
+          while ((lineMatch = itemLineRegex.exec(text)) !== null) {
+            try {
+              const raw = JSON.parse(lineMatch[1]);
+              const url = String(raw.url ?? '');
+              const domain = Utils.getPublicHostnameForFavicon(url) || '';
+              const faviconDataUrl = raw.faviconDataUrl ? Utils.normalizeToPngDataUrl(raw.faviconDataUrl) : '';
+              const pngDataUrl = raw.pngDataUrl ? Utils.normalizeToPngDataUrl(raw.pngDataUrl) : '';
+              const sfVal = raw.sf && knownSfs.has(raw.sf) ? raw.sf : 'globe';
+
+              anchoredItems.push({
+                id: Utils.createId('item'),
+                title: String(raw.title ?? ''),
+                url,
+                iconMode: ['sf', 'custom-sf', 'png'].includes(raw.iconMode) ? raw.iconMode : 'sf',
+                sf: sfVal,
+                customSf: String(raw.customSf ?? ''),
+                pngDataUrl,
+                useFavicon: Boolean(raw.useFavicon && faviconDataUrl),
+                favicon: faviconDataUrl
+                  ? {
+                      status: 'available',
+                      dataUrl: faviconDataUrl,
+                      sourceUrl: String(raw.faviconUrl ?? ''),
+                      domain
+                    }
+                  : {
+                      status: 'idle',
+                      dataUrl: null,
+                      sourceUrl: '',
+                      domain: ''
+                    }
+              });
+            } catch {
+              // Skip malformed @item line
+            }
+          }
+
+          // 2. Extract native AppleScript properties as source/fallback
+          const titleMatch = text.match(/property\s+appTitle\s*:\s*"((?:\\.|[^"\\])*)"/);
+          const appName = Utils.sanitizeAppName(
+            metaObj?.appName || (titleMatch ? this.unescapeAppleScript(titleMatch[1]) : CONFIG.DEFAULT_APP_NAME)
+          );
+
+          const legacyTrayMetaMatch = text.match(/--\s*@trayMeta\s+(\{[^\r\n]*\})/);
+          let legacyTrayMeta = null;
+          if (legacyTrayMetaMatch) {
+            try {
+              legacyTrayMeta = JSON.parse(legacyTrayMetaMatch[1]);
+            } catch {
+              legacyTrayMeta = null;
             }
           }
 
           const traySymbolMatch = text.match(/property\s+menuBarSymbol\s*:\s*"((?:\\.|[^"\\])*)"/);
           const rawTraySpec = traySymbolMatch ? this.unescapeAppleScript(traySymbolMatch[1]) : 'globe';
-          const tray = this.hydrateIcon(rawTraySpec, trayMeta, 'globe');
+          const tray = this.hydrateIcon(rawTraySpec, metaObj?.tray || legacyTrayMeta, 'globe');
 
-          // Extract items section (between anchors if present, or fallback to bookmarkList)
-          let itemsBlock = text;
-          const startIdx = text.indexOf(CONFIG.ANCHOR_ITEMS_START);
-          const endIdx = text.indexOf(CONFIG.ANCHOR_ITEMS_END);
-          if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
-            itemsBlock = text.slice(startIdx + CONFIG.ANCHOR_ITEMS_START.length, endIdx);
+          if (anchoredItems.length > 0) {
+            return {
+              appName,
+              tray,
+              items: anchoredItems
+            };
           }
 
-          const itemRegex = /(?:--\s*@item\s+(\{[^\r\n]*\})\s*)?\{\s*title\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*url\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*icon\s*:\s*"((?:\\.|[^"\\])*)"\s*\}/g;
-          const items = [];
-          let match;
+          // Fallback: parse raw AppleScript records from bookmarkList
+          const recordRegex = /\{\s*title\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*url\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*icon\s*:\s*"((?:\\.|[^"\\])*)"\s*\}/g;
+          const fallbackItems = [];
+          let recMatch;
 
-          while ((match = itemRegex.exec(itemsBlock)) !== null) {
-            let itemMeta = null;
-            if (match[1]) {
-              try {
-                itemMeta = JSON.parse(match[1]);
-              } catch {
-                itemMeta = null;
-              }
-            }
+          while ((recMatch = recordRegex.exec(text)) !== null) {
+            const title = this.unescapeAppleScript(recMatch[1]);
+            const url = this.unescapeAppleScript(recMatch[2]);
+            const iconSpec = this.unescapeAppleScript(recMatch[3]);
+            const hydrated = this.hydrateIcon(iconSpec, null, 'globe');
 
-            const title = this.unescapeAppleScript(match[2]);
-            const url = this.unescapeAppleScript(match[3]);
-            const iconSpec = this.unescapeAppleScript(match[4]);
-
-            const isFaviconMode = itemMeta?.mode === 'favicon' && Utils.isBase64ImageSpec(iconSpec);
-            const hydrated = this.hydrateIcon(iconSpec, itemMeta, 'globe');
-            const faviconPng = isFaviconMode ? Utils.normalizeToPngDataUrl(iconSpec) : null;
-            const domain = Utils.getPublicHostnameForFavicon(url) || '';
-
-            items.push({
+            fallbackItems.push({
               id: Utils.createId('item'),
               title,
               url,
-              mode: isFaviconMode ? 'sf' : hydrated.mode,
+              iconMode: hydrated.iconMode,
               sf: hydrated.sf,
               customSf: hydrated.customSf,
-              pngDataUrl: isFaviconMode ? '' : hydrated.pngDataUrl,
-              useFavicon: isFaviconMode,
-              favicon: isFaviconMode && faviconPng
-                ? { status: 'available', dataUrl: faviconPng, domain }
-                : { status: 'idle', dataUrl: null, domain: '' }
+              pngDataUrl: hydrated.pngDataUrl,
+              useFavicon: false,
+              favicon: {
+                status: 'idle',
+                dataUrl: null,
+                sourceUrl: '',
+                domain: ''
+              }
             });
           }
 
-          if (!titleMatch && !traySymbolMatch && items.length === 0) {
+          if (!titleMatch && !traySymbolMatch && fallbackItems.length === 0) {
             throw new Error('No recognizable menu bar launcher entries found in file.');
           }
 
           return {
             appName,
             tray,
-            items
+            items: fallbackItems
           };
         }
       };
@@ -1016,7 +1092,7 @@
             id: Utils.createId('item'),
             title: starter.title,
             url: starter.url,
-            mode: 'sf',
+            iconMode: 'sf',
             sf: starter.sf,
             customSf: '',
             pngDataUrl: '',
@@ -1024,6 +1100,7 @@
             favicon: {
               status: 'idle',
               dataUrl: null,
+              sourceUrl: '',
               domain: ''
             }
           }));
@@ -1033,7 +1110,7 @@
           return {
             appName: CONFIG.DEFAULT_APP_NAME,
             tray: {
-              mode: 'sf',
+              iconMode: 'sf',
               sf: 'globe',
               customSf: '',
               pngDataUrl: ''
@@ -1074,12 +1151,12 @@
               id: Utils.createId('item'),
               title: partial.title ?? '',
               url: partial.url ?? '',
-              mode: partial.mode ?? 'sf',
+              iconMode: partial.iconMode ?? 'sf',
               sf: partial.sf ?? 'globe',
               customSf: partial.customSf ?? '',
               pngDataUrl: partial.pngDataUrl ?? '',
               useFavicon: Boolean(partial.useFavicon),
-              favicon: partial.favicon ?? { status: 'idle', dataUrl: null, domain: '' }
+              favicon: partial.favicon ?? { status: 'idle', dataUrl: null, sourceUrl: '', domain: '' }
             };
             state.items.push(newItem);
             notify('items-list');
@@ -1152,7 +1229,6 @@
           dom.previewMenuList = document.getElementById('previewMenuList');
           dom.previewQuitBtn = document.getElementById('previewQuitBtn');
           dom.previewQuitName = document.getElementById('previewQuitName');
-          dom.previewClock = document.getElementById('previewClock');
 
           dom.scriptDropZone = document.getElementById('scriptDropZone');
           dom.scriptOutputCode = document.getElementById('scriptOutputCode');
@@ -1161,7 +1237,9 @@
           dom.downloadBtnName = document.getElementById('downloadBtnName');
 
           dom.guideScriptName = document.getElementById('guideScriptName');
+          dom.guideScriptNameAlt = document.getElementById('guideScriptNameAlt');
           dom.guideAppBundleName = document.getElementById('guideAppBundleName');
+          dom.guideLoginBundleName = document.getElementById('guideLoginBundleName');
           dom.terminalCommandsCode = document.getElementById('terminalCommandsCode');
           dom.copyTerminalBtn = document.getElementById('copyTerminalBtn');
 
@@ -1198,10 +1276,10 @@
           if (iconState.useFavicon && iconState.favicon?.dataUrl) {
             return `<img src="${iconState.favicon.dataUrl}" alt="Favicon" class="${sizeClass} rounded-sm object-contain shrink-0" />`;
           }
-          if (iconState.mode === 'png' && iconState.pngDataUrl) {
+          if (iconState.iconMode === 'png' && iconState.pngDataUrl) {
             return `<img src="${iconState.pngDataUrl}" alt="Icon" class="${sizeClass} rounded-sm object-contain shrink-0" />`;
           }
-          const sfName = iconState.mode === 'custom-sf'
+          const sfName = iconState.iconMode === 'custom-sf'
             ? (iconState.customSf || 'globe')
             : (iconState.sf || 'globe');
           return Utils.renderSfPreviewSvg(sfName, sizeClass);
@@ -1234,6 +1312,7 @@
                 />
                 <img src="${fav.dataUrl}" alt="Site favicon" class="w-4 h-4 rounded-sm object-contain bg-slate-950 border border-slate-700" />
                 <span>Use website favicon</span>
+                <span class="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[10px] font-mono text-slate-400">32x32 PNG</span>
               </label>
             `;
           }
@@ -1257,12 +1336,12 @@
 
           const customSfWrap = card.querySelector('[data-slot="item-custom-sf-wrap"]');
           if (customSfWrap) {
-            customSfWrap.classList.toggle('hidden', item.mode !== 'custom-sf');
+            customSfWrap.classList.toggle('hidden', item.iconMode !== 'custom-sf');
           }
 
           const pngStatusWrap = card.querySelector('[data-slot="item-png-status"]');
           if (pngStatusWrap) {
-            const showPng = item.mode === 'png' && Boolean(item.pngDataUrl);
+            const showPng = item.iconMode === 'png' && Boolean(item.pngDataUrl);
             pngStatusWrap.classList.toggle('hidden', !showPng);
             const thumb = pngStatusWrap.querySelector('img');
             if (thumb && showPng) thumb.src = item.pngDataUrl;
@@ -1270,7 +1349,7 @@
 
           const sfSelect = card.querySelector('[data-action="select-sf"]');
           if (sfSelect) {
-            sfSelect.value = item.mode === 'custom-sf' ? '__custom__' : item.sf;
+            sfSelect.value = item.iconMode === 'custom-sf' ? '__custom__' : item.sf;
           }
         }
 
@@ -1278,13 +1357,13 @@
           const { tray } = state;
           dom.trayIconBadge.innerHTML = renderIconVisualHtml(tray, 'w-5 h-5');
 
-          dom.traySfSelect.innerHTML = buildSfSelectOptionsHtml(tray.sf, tray.mode === 'custom-sf');
-          dom.trayCustomSfWrap.classList.toggle('hidden', tray.mode !== 'custom-sf');
+          dom.traySfSelect.innerHTML = buildSfSelectOptionsHtml(tray.sf, tray.iconMode === 'custom-sf');
+          dom.trayCustomSfWrap.classList.toggle('hidden', tray.iconMode !== 'custom-sf');
           if (document.activeElement !== dom.trayCustomSfInput) {
             dom.trayCustomSfInput.value = tray.customSf || '';
           }
 
-          const hasPng = tray.mode === 'png' && Boolean(tray.pngDataUrl);
+          const hasPng = tray.iconMode === 'png' && Boolean(tray.pngDataUrl);
           dom.trayPngStatus.classList.toggle('hidden', !hasPng);
           if (hasPng) {
             dom.trayPngThumb.src = tray.pngDataUrl;
@@ -1303,7 +1382,7 @@
 
           dom.itemsContainer.innerHTML = state.items
             .map((item, idx) => {
-              const showPng = item.mode === 'png' && Boolean(item.pngDataUrl);
+              const showPng = item.iconMode === 'png' && Boolean(item.pngDataUrl);
               return `
                 <article
                   data-item-id="${item.id}"
@@ -1387,7 +1466,7 @@
                       data-action="select-sf"
                       class="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"
                     >
-                      ${buildSfSelectOptionsHtml(item.sf, item.mode === 'custom-sf')}
+                      ${buildSfSelectOptionsHtml(item.sf, item.iconMode === 'custom-sf')}
                     </select>
 
                     <input type="file" data-action="file-png" accept="image/*" class="hidden" />
@@ -1406,7 +1485,7 @@
                   </div>
 
                   <!-- Custom SF Symbol Input -->
-                  <div data-slot="item-custom-sf-wrap" class="${item.mode === 'custom-sf' ? '' : 'hidden'}">
+                  <div data-slot="item-custom-sf-wrap" class="${item.iconMode === 'custom-sf' ? '' : 'hidden'}">
                     <input
                       type="text"
                       data-field="customSf"
@@ -1447,10 +1526,13 @@
           dom.appFileHint.textContent = `${safeAppName}.applescript`;
           dom.downloadBtnName.textContent = `${safeAppName}.applescript`;
           dom.guideScriptName.textContent = `${safeAppName}.applescript`;
+          dom.guideScriptNameAlt.textContent = `${safeAppName}.applescript`;
           dom.guideAppBundleName.textContent = `${safeAppName}.app`;
+          dom.guideLoginBundleName.textContent = `${safeAppName}.app`;
           dom.previewQuitName.textContent = safeAppName;
 
           dom.terminalCommandsCode.textContent = [
+            `osacompile -s -o /Applications/${safeAppName}.app ~/Downloads/${safeAppName}.applescript`,
             `/usr/libexec/PlistBuddy -c "Add :LSUIElement bool true" /Applications/${safeAppName}.app/Contents/Info.plist`,
             `xattr -cr /Applications/${safeAppName}.app`,
             `codesign --force --deep --sign - /Applications/${safeAppName}.app`,
@@ -1503,7 +1585,7 @@
               itemId,
               {
                 useFavicon: false,
-                favicon: { status: 'unavailable', dataUrl: null, domain: '' }
+                favicon: { status: 'unavailable', dataUrl: null, sourceUrl: '', domain: '' }
               },
               'favicon-update'
             );
@@ -1522,7 +1604,7 @@
           const loadingItem = Store.updateItem(
             itemId,
             {
-              favicon: { status: 'loading', dataUrl: null, domain }
+              favicon: { status: 'loading', dataUrl: null, sourceUrl: '', domain }
             },
             'favicon-update'
           );
@@ -1530,7 +1612,6 @@
 
           const result = await FaviconService.fetchForDomain(domain);
 
-          // Confirm URL still resolves to the same domain after async fetch
           const latest = Store.getState().items.find((it) => it.id === itemId);
           const latestDomain = latest ? Utils.getPublicHostnameForFavicon(latest.url) : null;
           if (!latest || latestDomain !== domain) {
@@ -1544,6 +1625,7 @@
               favicon: {
                 status: result.available ? 'available' : 'unavailable',
                 dataUrl: result.dataUrl,
+                sourceUrl: result.sourceUrl || '',
                 domain
               }
             },
@@ -1591,16 +1673,16 @@
           dom.traySfSelect.addEventListener('change', (e) => {
             const val = e.target.value;
             if (val === '__custom__') {
-              Store.updateTray({ mode: 'custom-sf' });
+              Store.updateTray({ iconMode: 'custom-sf' });
               dom.trayCustomSfInput.focus();
             } else {
-              Store.updateTray({ mode: 'sf', sf: val });
+              Store.updateTray({ iconMode: 'sf', sf: val });
             }
           });
 
           // Tray Custom SF Symbol Input
           dom.trayCustomSfInput.addEventListener('input', (e) => {
-            Store.updateTray({ mode: 'custom-sf', customSf: e.target.value });
+            Store.updateTray({ iconMode: 'custom-sf', customSf: e.target.value });
           });
 
           // Tray Upload PNG
@@ -1611,7 +1693,7 @@
             if (!file) return;
             try {
               const pngDataUrl = await ImageProcessor.resizeFileToPngDataUrl(file, CONFIG.ICON_RESIZE_PX);
-              Store.updateTray({ mode: 'png', pngDataUrl });
+              Store.updateTray({ iconMode: 'png', pngDataUrl });
               showToast('Tray icon resized to 32x32 Base64 PNG');
             } catch {
               showToast('Failed to process uploaded image', true);
@@ -1619,7 +1701,7 @@
           });
 
           dom.trayClearPngBtn.addEventListener('click', () => {
-            Store.updateTray({ mode: 'sf', pngDataUrl: '' });
+            Store.updateTray({ iconMode: 'sf', pngDataUrl: '' });
           });
 
           // Add New Link Row
@@ -1627,7 +1709,7 @@
             const created = Store.addItem({
               title: '',
               url: '',
-              mode: 'sf',
+              iconMode: 'sf',
               sf: 'globe'
             });
             syncItemFavicon(created.id, false);
@@ -1635,7 +1717,7 @@
             if (newInput) newInput.focus();
           });
 
-          // Delegated Input Events inside Items Container (Never re-renders inputs while typing)
+          // Delegated Input Events inside Items Container (Preserves input focus)
           dom.itemsContainer.addEventListener('input', (e) => {
             const card = e.target.closest('[data-item-id]');
             if (!card) return;
@@ -1650,7 +1732,7 @@
             } else if (field === 'customSf') {
               const updated = Store.updateItem(
                 itemId,
-                { mode: 'custom-sf', customSf: e.target.value, useFavicon: false },
+                { iconMode: 'custom-sf', customSf: e.target.value, useFavicon: false },
                 'item-icon'
               );
               if (updated) patchItemRowInPlace(updated);
@@ -1669,7 +1751,7 @@
               if (val === '__custom__') {
                 const updated = Store.updateItem(
                   itemId,
-                  { mode: 'custom-sf', useFavicon: false },
+                  { iconMode: 'custom-sf', useFavicon: false },
                   'item-icon'
                 );
                 if (updated) {
@@ -1680,7 +1762,7 @@
               } else {
                 const updated = Store.updateItem(
                   itemId,
-                  { mode: 'sf', sf: val, useFavicon: false },
+                  { iconMode: 'sf', sf: val, useFavicon: false },
                   'item-icon'
                 );
                 if (updated) patchItemRowInPlace(updated);
@@ -1700,7 +1782,7 @@
                 const pngDataUrl = await ImageProcessor.resizeFileToPngDataUrl(file, CONFIG.ICON_RESIZE_PX);
                 const updated = Store.updateItem(
                   itemId,
-                  { mode: 'png', pngDataUrl, useFavicon: false },
+                  { iconMode: 'png', pngDataUrl, useFavicon: false },
                   'item-icon'
                 );
                 if (updated) patchItemRowInPlace(updated);
@@ -1733,7 +1815,7 @@
             } else if (action === 'clear-png') {
               const updated = Store.updateItem(
                 itemId,
-                { mode: 'sf', pngDataUrl: '' },
+                { iconMode: 'sf', pngDataUrl: '' },
                 'item-icon'
               );
               if (updated) patchItemRowInPlace(updated);
