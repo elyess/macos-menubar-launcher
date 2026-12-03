@@ -859,6 +859,8 @@
             '\t\tset rowImg to my loadIcon(entryIcon, entryTitle, 16)',
             '\t\tif rowImg is not missing value then',
             '\t\t\tmenuEntry\'s setImage:rowImg',
+            '\t\t\t-- macOS 27+ hides menu item images unless preferredImageVisibility is Visible (1)',
+            '\t\t\tif (menuEntry\'s respondsToSelector:"setPreferredImageVisibility:") as boolean then menuEntry\'s setPreferredImageVisibility:1',
             '\t\tend if',
             '\t\t',
             '\t\tstatusMenu\'s addItem:menuEntry',
