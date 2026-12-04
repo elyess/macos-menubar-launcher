@@ -14,3 +14,14 @@ I wanted a lightweight menu bar icon to open my daily links and localhost ports 
 4. Run the signing and `LSUIElement` commands shown on the page in Terminal to hide the Dock icon, then add the `.app` to **System Settings -> General -> Login Items & Extensions**.
 
 You can also upload an existing `.applescript` file back into the page anytime to edit your links and re-export.
+
+## macOS Compatibility
+| Icons used in the script | Lowest macOS version | Why |
+|---|---|---|
+| No icons (text title only) | OS X 10.10 Yosemite | AppleScriptObjC in plain scripts (`use AppleScript version "2.4"` with `use framework`) and `NSStatusItem.button` both arrived in 10.10. |
+| PNG icons and favicons (Base64) | OS X 10.10 Yosemite | Base64 images load with `NSData` and `NSImage initWithData:`, which are older than 10.10. |
+| Native SF Symbols | macOS 11 Big Sur | `NSImage imageWithSystemSymbolName:accessibilityDescription:` is available only on macOS 11 and later. |
+
+On macOS 10.10 through 10.15, do not use an SF Symbol for the menu bar icon or for any link. The script stops with an error when it calls the SF Symbol method. Use PNG icons or favicons instead.
+
+On macOS 27 and later, menu item icons are hidden by default. The script sets `preferredImageVisibility` to make them visible. It checks for this setting first, so older versions skip it.
